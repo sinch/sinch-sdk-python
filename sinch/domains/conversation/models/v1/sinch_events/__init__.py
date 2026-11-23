@@ -10,6 +10,9 @@ from sinch.domains.conversation.models.v1.sinch_events.message.message_inbound_e
 from sinch.domains.conversation.models.v1.sinch_events.message.message_submit_event import (
     MessageSubmitEvent,
 )
+from sinch.domains.conversation.models.v1.sinch_events.message.message_observed_event import (
+    MessageObservedEvent,
+)
 from sinch.domains.conversation.models.v1.sinch_events.delivery.message_delivery_receipt_event import (
     MessageDeliveryReceiptEvent,
 )
@@ -88,6 +91,7 @@ __all__ = [
     "ConversationSinchEventBase",
     "MessageInboundEvent",
     "MessageSubmitEvent",
+    "MessageObservedEvent",
     "MessageDeliveryReceiptEvent",
     "MessageInboundSmartConversationRedactionEvent",
     "EventInboundEvent",
