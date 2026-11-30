@@ -1,5 +1,5 @@
 from datetime import datetime
-from typing import Any, Optional
+from typing import Any, Dict, Optional
 
 from pydantic import Field, StrictStr
 
@@ -31,7 +31,7 @@ class ConversationSinchEventBase(SinchEvent):
         default=None,
         description="Value from correlation_id of the send message request.",
     )
-    channel_metadata: Optional[Any] = Field(
+    channel_metadata: Optional[Dict[str, Any]] = Field(
         default=None,
         description="Additional metadata that might be provided by a channel. See specific channel's documentation for details.",
     )

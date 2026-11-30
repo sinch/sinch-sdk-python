@@ -20,7 +20,7 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 ### Conversation
 
-- **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata`.
+- **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata` (`dict`).
 
 ---
 
