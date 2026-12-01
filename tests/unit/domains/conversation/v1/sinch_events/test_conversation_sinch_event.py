@@ -64,6 +64,7 @@ def test_parse_event_message_delivery_expects_message_delivery_receipt_event(con
         "project_id": "c36f3d3d-1513-2edd-ae42-11995557ff61",
         "accepted_time": "2020-11-17T15:09:11.659Z",
         "event_time": "2020-11-17T15:09:13.267185Z",
+        "channel_metadata": {"origin": "channel"},
         "message_delivery_report": {
             "message_id": "01EQBC1A3BEK731GY4YXEN0C2R",
             "conversation_id": "01EPYATA64TMNZ1FV02JKF12JF",
@@ -77,6 +78,7 @@ def test_parse_event_message_delivery_expects_message_delivery_receipt_event(con
     assert event.message_delivery_report.message_id == "01EQBC1A3BEK731GY4YXEN0C2R"
     assert event.message_delivery_report.status == "QUEUED_ON_CHANNEL"
     assert event.accepted_time == datetime(2020, 11, 17, 15, 9, 11, 659000, tzinfo=timezone.utc)
+    assert event.channel_metadata == {"origin": "channel"}
 
 
 def test_parse_event_message_inbound_expects_message_inbound_event(conversation_sinch_event):
