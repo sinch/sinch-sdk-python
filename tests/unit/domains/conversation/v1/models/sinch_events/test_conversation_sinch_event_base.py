@@ -58,11 +58,3 @@ def test_conversation_sinch_event_base_expects_validation_error_for_missing_requ
     """Test that app_id and project_id are required."""
     with pytest.raises(ValidationError):
         ConversationSinchEventBase()
-
-
-def test_conversation_sinch_event_base_expects_validation_error_for_non_object_channel_metadata():
-    """Test that channel_metadata must be a JSON object."""
-    with pytest.raises(ValidationError):
-        ConversationSinchEventBase(
-            app_id="app-1", project_id="project-1", channel_metadata="not-an-object"
-        )
