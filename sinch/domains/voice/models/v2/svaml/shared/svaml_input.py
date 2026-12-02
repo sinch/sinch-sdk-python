@@ -21,7 +21,7 @@ class SvamlInput(BaseModelConfiguration):
     call_name: Optional[StrictStr] = Field(
         default=None,
         alias="callName",
-        description="Name of the call. Must be 1-32 characters. Regex pattern: `^\S+$`",
+        description=r"Name of the call. Must be 1-32 characters. Regex pattern: `^\S+$`",
     )
     events: Optional[IncomingCallResponseEvents] = Field(
         default=None,
