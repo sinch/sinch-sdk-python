@@ -22,6 +22,12 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 - **[feature]** Python 3.15 support.
 
+### Conversation
+
+- **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata`.
+- **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
+- **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
+
 ---
 
 ## v2.5.0 – 2026-11-19
