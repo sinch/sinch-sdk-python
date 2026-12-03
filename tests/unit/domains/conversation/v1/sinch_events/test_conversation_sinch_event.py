@@ -8,6 +8,7 @@ from sinch.domains.conversation.models.v1.sinch_events import (
     MessageDeliveryReceiptEvent,
     MessageInboundEvent,
     MessageSubmitEvent,
+    MessageObservedEvent,
 )
 
 
@@ -116,6 +117,35 @@ def test_parse_event_message_submit_expects_message_submit_event(conversation_si
     assert isinstance(event, MessageSubmitEvent)
     assert event.message_submit_notification is not None
     assert event.message_submit_notification.contact_id == "01EXA07N79THJ20WSN6AS30TMW"
+
+
+def test_parse_event_message_observed_expects_message_observed_event(
+    conversation_sinch_event,
+):
+    payload = {
+        "app_id": "01EB37HMH1M6SV18BSNS3G135H",
+        "project_id": "c36f3d3d-1513-2edd-ae42-11995557ff61",
+        "accepted_time": "2026-11-19T15:29:08.123Z",
+        "message_observed_notification": {
+            "message": {
+                "id": "01KAEXAMPLEOBSERVED000000",
+                "direction": "TO_CONTACT",
+                "app_message": {"text_message": {"text": "Hi from the phone"}},
+                "channel_identity": {"channel": "WHATSAPP", "identity": "46732000000"},
+                "conversation_id": "01EPYATA64TMNZ1FV02JKF12JF",
+                "contact_id": "01EXA07N79THJ20WSN6AS30TMW",
+                "accept_time": "2026-11-19T15:29:07Z",
+                "injected": False,
+            },
+            "origin": "WHATSAPP_BUSINESS_APP",
+        },
+    }
+    event = conversation_sinch_event.parse_event(payload)
+    assert isinstance(event, MessageObservedEvent)
+    notification = event.message_observed_notification
+    assert notification.origin == "WHATSAPP_BUSINESS_APP"
+    assert notification.message.contact_id == "01EXA07N79THJ20WSN6AS30TMW"
+    assert notification.message.app_message.text_message.text == "Hi from the phone"
 
 
 def test_parse_event_json_string_expects_parsed(conversation_sinch_event):

@@ -390,6 +390,7 @@ All `list()` methods return a **`Paginator`**: use `.content()` for the items on
 | `MESSAGE_INBOUND` | `MessageInboundEvent` |
 | `MESSAGE_INBOUND_SMART_CONVERSATION_REDACTION` | `MessageInboundSmartConversationRedactionEvent` |
 | `MESSAGE_SUBMIT` | `MessageSubmitEvent` |
+| `MESSAGE_OBSERVED` | `MessageObservedEvent` |
 | `MESSAGE_DELIVERY` | `MessageDeliveryReceiptEvent` |
 | `EVENT_INBOUND` | `EventInboundEvent` |
 | `EVENT_DELIVERY` | `EventDeliveryReceiptEvent` |

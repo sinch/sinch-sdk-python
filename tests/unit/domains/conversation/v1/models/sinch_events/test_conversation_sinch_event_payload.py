@@ -66,6 +66,9 @@ from sinch.domains.conversation.models.v1.sinch_events.message.message_inbound_e
 from sinch.domains.conversation.models.v1.sinch_events.message.message_submit_event import (
     MessageSubmitEvent,
 )
+from sinch.domains.conversation.models.v1.sinch_events.message.message_observed_event import (
+    MessageObservedEvent,
+)
 from sinch.domains.conversation.models.v1.sinch_events.smart_conversations.smart_conversations_event import (
     SmartConversationsEvent,
 )
@@ -81,6 +84,12 @@ MESSAGE_DELIVERY_REPORT = {"message_delivery_report": {"status": "DELIVERED"}}
 MESSAGE = {"message": {"id": "message-1"}}
 MESSAGE_SUBMIT_NOTIFICATION = {
     "message_submit_notification": {"message_id": "message-1"}
+}
+MESSAGE_OBSERVED_NOTIFICATION = {
+    "message_observed_notification": {
+        "message": {"id": "message-1"},
+        "origin": "WHATSAPP_BUSINESS_APP",
+    }
 }
 MESSAGE_REDACTION = {"message_redaction": {"id": "message-1"}}
 EVENT = {"event": {"id": "event-1"}}
@@ -132,6 +141,7 @@ CONTACT_IDENTITIES_DUPLICATION = {
         (MESSAGE_DELIVERY_REPORT, MessageDeliveryReceiptEvent),
         (MESSAGE, MessageInboundEvent),
         (MESSAGE_SUBMIT_NOTIFICATION, MessageSubmitEvent),
+        (MESSAGE_OBSERVED_NOTIFICATION, MessageObservedEvent),
         (MESSAGE_REDACTION, MessageInboundSmartConversationRedactionEvent),
         (EVENT, EventInboundEvent),
         (EVENT_DELIVERY_REPORT, EventDeliveryReceiptEvent),
@@ -155,6 +165,7 @@ CONTACT_IDENTITIES_DUPLICATION = {
         "message_delivery",
         "message_inbound",
         "message_submit",
+        "message_observed",
         "message_redaction",
         "event_inbound",
         "event_delivery",
