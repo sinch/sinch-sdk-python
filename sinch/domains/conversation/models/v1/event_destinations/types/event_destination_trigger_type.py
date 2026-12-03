@@ -27,6 +27,7 @@ EventDestinationTriggerType = Union[
         "MESSAGE_INBOUND_SMART_CONVERSATION_REDACTION",
         "RECORD_NOTIFICATION",
         "MESSAGE_SUBMIT",
+        "MESSAGE_OBSERVED",
     ],
     StrictStr,
 ]
