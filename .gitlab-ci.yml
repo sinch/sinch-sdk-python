@@ -12,7 +12,7 @@
 # https://sinch-sdk-mockserver.sliplane.app by default).
 #
 # Pipelines:
-#   push to any branch          build (Python 3.9 to 3.14)
+#   push to any branch          build (Python 3.9 to 3.15)
 #   push to a protected branch  also sync-to-public if the commit is an MR merge.
 #                               Protected: main, v*, feature-voice-v2, feature/transport-api
 #   SYNC_FROM_PUBLIC == "true"  sync-from-public only. Set by the nightly schedule and
@@ -45,7 +45,7 @@ build:
   timeout: 20m
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
   cache:
     key: pip-$PYTHON_VERSION
     paths: [.cache/pip/]
@@ -60,7 +60,7 @@ build:
 
     # Check requirements-dev.txt is up to date (once, on the newest Python).
     - |
-      if [ "$PYTHON_VERSION" = "3.14" ]; then
+      if [ "$PYTHON_VERSION" = "3.15" ]; then
         ./scripts/compile_requirements.sh
         git diff --exit-code requirements-dev.txt || {
           echo "requirements-dev.txt is out of date. Regenerate it with:"

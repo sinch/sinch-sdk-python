@@ -18,6 +18,10 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 ## v2.6.0 – Unreleased
 
+### SDK
+
+- **[feature]** Python 3.15 support.
+
 ### Conversation
 
 - **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata`.
