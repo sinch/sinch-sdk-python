@@ -2,7 +2,8 @@
 # Runs, in order: unit tests, Ruff lint/format checks and the e2e (behave) suites.
 #
 # The e2e step runs against the remote mock server at MOCKSERVER_BASE_URL
-# (defaults to https://sinch-sdk-mockserver.sliplane.app). It still needs the
+# (defaults to the mock on the E&M staging cluster,
+# https://mock.eu1tst.sdk-mockserver.staging.sinch.com). It still needs the
 # feature files from the sinch-sdk-mockserver repository; point MOCKSERVER_DIR
 # at your local clone if it is not next to this repository:
 #
