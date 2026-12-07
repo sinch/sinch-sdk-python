@@ -1,6 +1,6 @@
 [tool.poetry]
 name = "sinch"
-description = "Sinch SDK for Python programming language"
+description = "Official Python SDK for the Sinch REST APIs: Conversation API (SMS, RCS, WhatsApp and more), Numbers API, Number Lookup API and Voice API."
 version = "2.5.0"
 license = "Apache 2.0"
 readme = "README.md"
