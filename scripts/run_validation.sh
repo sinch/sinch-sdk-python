@@ -7,7 +7,7 @@
 # feature files from the sinch-sdk-mockserver repository; point MOCKSERVER_DIR
 # at your local clone if it is not next to this repository:
 #
-#   MOCKSERVER_DIR=~/Desktop/sinch-sdk-mockserver ./scripts/run_checks.sh
+#   MOCKSERVER_DIR=~/Desktop/sinch-sdk-mockserver ./scripts/run_validation.sh
 #
 # Options:
 #   --skip-e2e   run only the unit tests and the Ruff checks
@@ -75,7 +75,7 @@ step "3/3 E2E tests"
 
 if [ ! -d "$MOCKSERVER_DIR" ]; then
   echo "Mock server repository not found at: $MOCKSERVER_DIR" >&2
-  echo "Clone https://github.com/sinch/sinch-sdk-mockserver or set MOCKSERVER_DIR." >&2
+  echo "Clone https://gitlab.com/sinch/sinch-projects/enterprise-and-messaging/documentation/developer-experience/sdks/sinch-sdk-mockserver or set MOCKSERVER_DIR." >&2
   exit 1
 fi
 
