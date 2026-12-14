@@ -28,6 +28,11 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
 - **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
 
+### Voice
+
+- **[feature]** Voice V2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, now returned by the API.
+- **[deprecation notice]** Voice V2 `CallResult`: `NO_ANSWER`, `CANCEL` deprecated, removed in 3.0.
+
 ---
 
 ## v2.5.0 – 2026-11-19

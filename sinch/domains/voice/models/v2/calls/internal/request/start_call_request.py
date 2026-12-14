@@ -13,7 +13,7 @@ from sinch.domains.voice.models.v2.svaml.shared.svaml_command import (
 class StartCallRequest(IdempotencyKeyRequest):
     commands: conlist(SvamlCommand) = Field(
         default=...,
-        description="An ordered list of SVAML v2 (Sinch Voice Application Markup Language) commands that describe a call flow. Commands are executed sequentially in the order they are defined.",
+        description="An ordered list of SVAML v2 (Sinch Voice Application Markup Language) commands that describe a call flow. Commands are executed sequentially in the order they are defined. Contains at least one command.",
     )
     service_id: Optional[StrictStr] = Field(
         default=None,
