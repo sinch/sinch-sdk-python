@@ -24,6 +24,6 @@ commands = CommandsSequenceCreator().text(
     "Hello, your call is now connected.", "Emma"
 )
 
-response = sinch_client.voice.v2.svaml.validate(commands=commands)
+response = sinch_client.voice.v2.svaml.validate_call(commands=commands)
 
 print(f"Successfully validated SVAML payload.\n{response}")

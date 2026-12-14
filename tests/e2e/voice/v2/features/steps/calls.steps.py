@@ -59,7 +59,7 @@ def step_validate_get_call_details(context):
     assert data.from_.phone.number == '+12015555555'
     assert data.to.phone.number == '+12017777777'
     assert data.direction == 'OUTBOUND'
-    assert data.call_result == 'NO_ANSWER'
+    assert data.call_result == 'NOT_ANSWERED'
     assert data.call_reason == 'NOT_AVAILABLE'
     assert data.call_resource_url == (
         'https://eu1.voice.api.sinch.com/v2/projects/a1b2c3d4-e5f6-4789-a012-b3c4d5e6f789/calls/01HZXK8FQNPMR8VD3JW9YF2C5A'

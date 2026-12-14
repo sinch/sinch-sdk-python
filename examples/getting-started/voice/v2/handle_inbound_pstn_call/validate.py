@@ -20,6 +20,6 @@ sinch_client = SinchClient(
 # SVAML commands to validate: answer -> greet
 commands = CommandsSequenceCreator().answer().text("Welcome to Acme.", "Emma")
 
-response = sinch_client.voice.v2.svaml.validate(commands=commands)
+response = sinch_client.voice.v2.svaml.validate_call(commands=commands)
 
 print(response)

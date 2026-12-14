@@ -34,5 +34,5 @@ def step_validate_session(context):
     assert call.from_.phone.number == '+12015555555'
     assert call.to.phone.number == '+12017777777'
     assert call.direction == 'OUTBOUND'
-    assert call.call_result == 'NO_ANSWER'
+    assert call.call_result == 'NOT_ANSWERED'
     assert call.call_reason == 'NOT_AVAILABLE'
