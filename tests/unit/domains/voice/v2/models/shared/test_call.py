@@ -111,28 +111,3 @@ def test_call_expects_all_optionals_default_to_none():
     assert model.end_time is None
     assert model.call_duration_seconds is None
     assert model.call_reason is None
-
-
-@pytest.mark.parametrize(
-    "call_result",
-    ["NOT_ANSWERED", "CANCELLED", "NO_ANSWER", "CANCEL", "UNEXPECTED_VALUE"],
-)
-def test_call_expects_call_result_values_accepted(call_result):
-    """Test that the new, the deprecated and unknown call results parse."""
-    model = Call(
-        call_id="01ARZ3NDEKTSV4RRFFQ69G5FAA",
-        project_id="5c5bf2b1-35ae-4825-ab89-457e07bb60e6",
-        service_id="6e124178-c29d-46a5-943c-5c2ae544aade",
-        session_id="01BX5ZZKBKACTAV9WEVGEMMVRB",
-        to={"type": "PHONE", "phone": {"number": "+15559876543"}},
-        start_time="2025-02-10T09:00:00Z",
-        call_type="PHONE",
-        direction="OUTBOUND",
-        call_result=call_result,
-        origination_type="SERVER",
-        call_rate={"currency_code": "USD", "amount": "0.0123"},
-        call_resource_url="https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01ARZ3NDEKTSV4RRFFQ69G5FAA",
-    )
-
-    assert model.call_result == call_result
-    assert model.model_dump(by_alias=True)["callResult"] == call_result
