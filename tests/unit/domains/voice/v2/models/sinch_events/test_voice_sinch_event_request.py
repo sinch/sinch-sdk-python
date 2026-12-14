@@ -50,6 +50,13 @@ def test_voice_sinch_event_request_expects_dynamic_custom_event_passthrough():
     assert model.event == "call.customEvent.menu-selection"
 
 
+def test_voice_sinch_event_request_expects_amd_failed_event():
+    """Test that the call.amd.failed event is accepted."""
+    model = VoiceSinchEventRequest(event="call.amd.failed", call=CALL)
+
+    assert model.event == "call.amd.failed"
+
+
 def test_voice_sinch_event_request_expects_optional_menu_defaults_to_none():
     """Test that the optional menu field defaults to None."""
     model = VoiceSinchEventRequest(event="call.incoming", call=CALL)

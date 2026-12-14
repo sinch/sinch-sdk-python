@@ -28,3 +28,8 @@ class AmdEvents(BaseModelConfiguration):
         alias="onUnknown",
         description="SVAML commands to be executed when an unknown event is detected",
     )
+    on_failure: Optional[conlist("SvamlCommand")] = Field(
+        default=None,
+        alias="onFailure",
+        description="SVAML commands to be executed when answering machine detection fails",
+    )

@@ -14,17 +14,20 @@ def test_amd_events_expects_parsed_input():
         on_machine=[{"command": "hangup"}],
         on_beep=[{"command": "hangup"}],
         on_unknown=[{"command": "hangup"}],
+        on_failure=[{"command": "hangup"}],
     )
 
     assert isinstance(model.on_human[0], AnswerCommand)
     assert isinstance(model.on_machine[0], HangupCommand)
     assert isinstance(model.on_beep[0], HangupCommand)
     assert isinstance(model.on_unknown[0], HangupCommand)
+    assert isinstance(model.on_failure[0], HangupCommand)
 
     # Asserting aliases on dump by alias
     alias_dump = model.model_dump(by_alias=True, exclude_none=True)
     assert alias_dump["onHuman"] == [{"command": "answer"}]
     assert alias_dump["onUnknown"] == [{"command": "hangup"}]
+    assert alias_dump["onFailure"] == [{"command": "hangup"}]
 
 
 def test_amd_events_expects_all_optionals_default_to_none():
@@ -35,3 +38,4 @@ def test_amd_events_expects_all_optionals_default_to_none():
     assert model.on_machine is None
     assert model.on_beep is None
     assert model.on_unknown is None
+    assert model.on_failure is None

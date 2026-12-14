@@ -28,6 +28,14 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
 - **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
 
+### Voice
+
+- **[feature]** Voice V2 SVAML: new `sendDtmf` command (`SendDtmfCommand`, `SendDtmfCommandDict`).
+- **[feature]** Voice V2 SVAML: `BridgeCallCommand` adds optional `call_name` to pick the call leg.
+- **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_failure`, run when the AMD detection fails.
+- **[feature]** Voice V2 SVAML: `TranscriptionOptions` adds `destination` (`RecordingDestination`).
+- **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.failed` event.
+
 ---
 
 ## v2.5.0 – 2026-11-19

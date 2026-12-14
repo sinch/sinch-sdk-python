@@ -42,8 +42,23 @@ from sinch.domains.voice.models.v2.svaml.shared.pause_command import (
 from sinch.domains.voice.models.v2.svaml.shared.recording_events import (
     RecordingEvents,
 )
+from sinch.domains.voice.models.v2.svaml.shared.recording_destination import (
+    RecordingAccessKeyPair,
+    RecordingAccountKey,
+    RecordingAwsCredentials,
+    RecordingAwsDestination,
+    RecordingAzureCredentials,
+    RecordingAzureDestination,
+    RecordingDestination,
+    RecordingGcpCredentials,
+    RecordingGcpDestination,
+    RecordingHttpsDestination,
+)
 from sinch.domains.voice.models.v2.svaml.shared.recording_options import (
     RecordingOptions,
+)
+from sinch.domains.voice.models.v2.svaml.shared.send_dtmf_command import (
+    SendDtmfCommand,
 )
 from sinch.domains.voice.models.v2.svaml.shared.start_recording_command import (
     StartRecordingCommand,
@@ -82,9 +97,20 @@ __all__ = [
     "Play",
     "PlayMessage",
     "RecordingEvents",
+    "RecordingAccessKeyPair",
+    "RecordingAccountKey",
+    "RecordingAwsCredentials",
+    "RecordingAwsDestination",
+    "RecordingAzureCredentials",
+    "RecordingAzureDestination",
+    "RecordingDestination",
+    "RecordingGcpCredentials",
+    "RecordingGcpDestination",
+    "RecordingHttpsDestination",
     "RecordingOptions",
     "Say",
     "SayMessage",
+    "SendDtmfCommand",
     "StartRecordingCommand",
     "StopMessagesCommand",
     "StopRecordingCommand",

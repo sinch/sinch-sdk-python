@@ -23,6 +23,9 @@ from sinch.domains.voice.models.v2.svaml.shared.pause_command import PauseComman
 from sinch.domains.voice.models.v2.svaml.shared.custom_event_command import (
     CustomEventCommand,
 )
+from sinch.domains.voice.models.v2.svaml.shared.send_dtmf_command import (
+    SendDtmfCommand,
+)
 from sinch.domains.voice.models.v2.svaml.shared.start_recording_command import (
     StartRecordingCommand,
 )
@@ -94,6 +97,14 @@ SAY_MESSAGE = {"type": "SAY", "say": {"text": "Hello", "voiceName": "Emma"}}
             MenuCommand,
         ),
         ({"command": "gotoMenu", "menuName": "main"}, GotoMenuCommand),
+        (
+            {
+                "command": "sendDtmf",
+                "sequence": "1w2w3#",
+                "callName": "origin",
+            },
+            SendDtmfCommand,
+        ),
         (
             {
                 "command": "webhook",

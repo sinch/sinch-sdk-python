@@ -31,7 +31,7 @@ class DialCommand(BaseModelConfiguration):
     dial_timeout_duration_seconds: Optional[StrictInt] = Field(
         default=None,
         alias="dialTimeoutDurationSeconds",
-        description="Maximum time in seconds to wait for the call to be answered. If the timeout expires without an answer, the `onTimeout` event is triggered.",
+        description="Maximum time in seconds to wait for the call to be answered. If the timeout expires without an answer, the `onTimeout` event is triggered. If omitted, the server applies the default value `45`.",
     )
     max_call_duration_seconds: Optional[StrictInt] = Field(
         default=None,

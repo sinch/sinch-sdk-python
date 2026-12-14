@@ -14,3 +14,4 @@ class AmdEventsDict(TypedDict):
     on_machine: NotRequired[Sequence["SvamlCommandDict"]]
     on_beep: NotRequired[Sequence["SvamlCommandDict"]]
     on_unknown: NotRequired[Sequence["SvamlCommandDict"]]
+    on_failure: NotRequired[Sequence["SvamlCommandDict"]]

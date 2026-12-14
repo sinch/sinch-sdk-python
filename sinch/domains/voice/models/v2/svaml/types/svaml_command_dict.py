@@ -30,6 +30,9 @@ from sinch.domains.voice.models.v2.svaml.types.pause_command_dict import (
 from sinch.domains.voice.models.v2.svaml.types.custom_event_command_dict import (
     CustomEventCommandDict,
 )
+from sinch.domains.voice.models.v2.svaml.types.send_dtmf_command_dict import (
+    SendDtmfCommandDict,
+)
 from sinch.domains.voice.models.v2.svaml.types.start_recording_command_dict import (
     StartRecordingCommandDict,
 )
@@ -54,4 +57,5 @@ SvamlCommandDict = Union[
     BridgeCallCommandDict,
     MenuCommandDict,
     GotoMenuCommandDict,
+    SendDtmfCommandDict,
 ]

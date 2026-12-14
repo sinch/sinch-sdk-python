@@ -96,8 +96,8 @@ class Messages:
 
         This is a non-blocking command — the next command in the sequence
         executes immediately while messages play in parallel. The
-        ``on_finish`` event can be used to run a command after all messages
-        complete.
+        ``on_finish`` event can be used to run commands when playback of the
+        sequence ends, including when it is interrupted by :meth:`stop`.
 
         :param message: First message to play, built with :meth:`text`,
             :meth:`ssml` or :meth:`play`.
@@ -110,8 +110,10 @@ class Messages:
             call session. Can be referenced by :meth:`stop` to control this
             specific message sequence.
         :type name: UnsetOr[str]
-        :param on_finish: SVAML commands to execute when all messages in the
-            sequence have finished playing.
+        :param on_finish: SVAML commands to execute when playback of the
+            sequence ends, whether all messages were played or playback was
+            interrupted by :meth:`stop`. Not triggered if the sequence is
+            stopped before its playback starts.
         :type on_finish: UnsetOr[Union[SvamlCommandDict, Sequence[SvamlCommandDict]]]
         :returns: The ``messages`` command.
         :rtype: MessagesCommandDict
