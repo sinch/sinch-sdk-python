@@ -7,6 +7,7 @@ from sinch.core.pagination import LinkBasedPaginator, Paginator
 from sinch.core.sentinel import UNSET, UnsetOr
 from sinch.domains.voice.helpers.v2.svaml.internal.utils import as_commands
 from sinch.domains.voice.api.v2.base.base_voice import BaseVoice
+from sinch.domains.voice.api.v2.call_logs_apis import CallLogs
 from sinch.domains.voice.api.v2.internal.calls_endpoints import (
     GetCallByIdEndpoint,
     ListCallsEndpoint,
@@ -45,6 +46,10 @@ from sinch.domains.voice.models.v2.types.call_type import CallType
 
 
 class Calls(BaseVoice):
+    def __init__(self, sinch):
+        super().__init__(sinch)
+        self.logs = CallLogs(self._sinch)
+
     def start(
         self,
         commands: Union[SvamlCommandDict, Sequence[SvamlCommandDict]],
