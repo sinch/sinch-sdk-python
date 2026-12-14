@@ -35,6 +35,9 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_failure`, run when the AMD detection fails.
 - **[feature]** Voice V2 SVAML: `TranscriptionOptions` adds `destination` (`RecordingDestination`).
 - **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.failed` event.
+- **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_no_beep`, run when a machine is detected but no beep is.
+- **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.no_beep` event.
+- **[feature]** Voice V2 SVAML helpers: new `Calls.send_dtmf()` and `CommandsSequenceCreator.send_dtmf()`; `Calls.bridge_call()` takes the optional `call_name`; `Amd.activate()` takes `on_no_beep` and `on_failure`.
 - **[feature]** Voice V2 SVAML: new `Svaml.validate_call()` (`POST /svaml/validate/calls`) to validate the SVAML of a single call.
 - **[feature]** Voice V2 SVAML: new `Svaml.validate_batch()` (`POST /svaml/validate/batches`) to validate the SVAML of a batch of calls (`SvamlBatchInput`, `ValidateSvamlBatchRequest`).
 - **[deprecation notice]** Voice V2: `Svaml.validate()` is deprecated in favour of `Svaml.validate_call()`; it still works but will be removed in 3.0.

@@ -25,7 +25,12 @@ OPTIONS = Recording.options("AWS", "s3://bucket/key", "access:secret")
     "method, args, kwargs, expected",
     [
         ("answer", (), {}, Calls.answer()),
-        ("bridge_call", ("b",), {}, Calls.bridge_call("b")),
+        (
+            "bridge_call",
+            ("b",),
+            {"call_name": "leg"},
+            Calls.bridge_call("b", call_name="leg"),
+        ),
         (
             "dial",
             ("+15551234567",),
@@ -35,10 +40,18 @@ OPTIONS = Recording.options("AWS", "s3://bucket/key", "access:secret")
         ("hangup", (), {"name": "leg"}, Calls.hangup(name="leg")),
         ("pause", (500,), {}, Calls.pause(500)),
         (
+            "send_dtmf",
+            ("1234#",),
+            {"call_name": "leg"},
+            Calls.send_dtmf("1234#", call_name="leg"),
+        ),
+        (
             "amd",
             (),
-            {"on_machine": [Calls.hangup()]},
-            Amd.activate(on_machine=[Calls.hangup()]),
+            {"on_no_beep": [Calls.hangup()], "on_failure": [Calls.hangup()]},
+            Amd.activate(
+                on_no_beep=[Calls.hangup()], on_failure=[Calls.hangup()]
+            ),
         ),
         (
             "custom_events",
@@ -202,9 +215,7 @@ def test_messages_expects_single_command_handler_wrapped():
         .text("Hello", "Emma")
     )
 
-    assert creator.build() == [
-        Messages.start(SAY, on_finish=[Calls.hangup()])
-    ]
+    assert creator.build() == [Messages.start(SAY, on_finish=[Calls.hangup()])]
 
 
 def test_menu_expects_chained_items_built_as_helper():

@@ -14,6 +14,7 @@ EventType = Union[
         "call.amd.human",
         "call.amd.machine",
         "call.amd.beep",
+        "call.amd.no_beep",
         "call.amd.unknown",
         "call.amd.failed",
         "call.message.finished",

@@ -23,6 +23,11 @@ class AmdEvents(BaseModelConfiguration):
         alias="onBeep",
         description="SVAML commands to be executed when a beep is detected",
     )
+    on_no_beep: Optional[conlist("SvamlCommand")] = Field(
+        default=None,
+        alias="onNoBeep",
+        description="SVAML commands to be executed when a machine is detected, but no beep is detected. This event follows `onMachine` and is mutually exclusive with `onBeep`.",
+    )
     on_unknown: Optional[conlist("SvamlCommand")] = Field(
         default=None,
         alias="onUnknown",

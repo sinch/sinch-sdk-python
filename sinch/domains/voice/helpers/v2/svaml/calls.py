@@ -11,6 +11,7 @@ from sinch.domains.voice.models.v2.svaml.types import (
     DialCommandDict,
     HangupCommandDict,
     PauseCommandDict,
+    SendDtmfCommandDict,
     SvamlCommandDict,
 )
 from sinch.domains.voice.models.v2.types import (
@@ -36,7 +37,9 @@ class Calls:
         return {"command": "answer"}
 
     @staticmethod
-    def bridge_call(name: str) -> BridgeCallCommandDict:
+    def bridge_call(
+        name: str, *, call_name: UnsetOr[str] = UNSET
+    ) -> BridgeCallCommandDict:
         """
         Adds the current call to a bridge, enabling bidirectional audio
         communication with other calls in the same session. This is a non-blocking
@@ -50,10 +53,23 @@ class Calls:
         :param name: Name of the bridge to join. If no bridge with this name
             exists in the session, a new one is created automatically.
         :type name: str
+        :param call_name: Name of the call leg to add to the bridge, as set by
+            `callName` in the `dial` command. If omitted, the current call leg
+            is added to the bridge.
+        :type call_name: UnsetOr[str]
         :returns: The ``bridgeCall`` command.
         :rtype: BridgeCallCommandDict
         """
-        return {"command": "bridgeCall", "bridge_name": name}
+        return cast(
+            BridgeCallCommandDict,
+            strip_unset(
+                {
+                    "command": "bridgeCall",
+                    "bridge_name": name,
+                    "call_name": call_name,
+                }
+            ),
+        )
 
     @staticmethod
     def dial(
@@ -184,6 +200,37 @@ class Calls:
         return cast(
             HangupCommandDict,
             strip_unset({"command": "hangup", "call_name": name}),
+        )
+
+    @staticmethod
+    def send_dtmf(
+        sequence: str, *, call_name: UnsetOr[str] = UNSET
+    ) -> SendDtmfCommandDict:
+        """
+        Sends DTMF tones on a call leg.
+
+        :param sequence: A single or multiple DTMF tones. Valid tones are the
+            digits `0`-`9`, `*` and `#`. The character `w` adds a 500 ms delay
+            before the next tone in the sequence; multiple `w` characters can
+            be combined to create longer delays. The sequence must contain at
+            least one DTMF tone.
+        :type sequence: str
+        :param call_name: Name of the call leg to send the tones to, as set by
+            `callName` in the `dial` command. If omitted, the tones are sent to
+            the current call leg.
+        :type call_name: UnsetOr[str]
+        :returns: The ``sendDtmf`` command.
+        :rtype: SendDtmfCommandDict
+        """
+        return cast(
+            SendDtmfCommandDict,
+            strip_unset(
+                {
+                    "command": "sendDtmf",
+                    "sequence": sequence,
+                    "call_name": call_name,
+                }
+            ),
         )
 
     @staticmethod
