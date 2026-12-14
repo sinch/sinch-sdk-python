@@ -2,7 +2,9 @@ import os
 
 from sinch import SinchClient
 
-MOCKSERVER_BASE_URL = os.getenv('MOCKSERVER_BASE_URL', 'https://sinch-sdk-mockserver.sliplane.app')
+MOCKSERVER_BASE_URL = os.getenv(
+    'MOCKSERVER_BASE_URL', 'https://mock.eu1tst.sdk-mockserver.staging.sinch.com'
+)
 
 AUTHENTICATION_ORIGIN = f'{MOCKSERVER_BASE_URL}/authentication'
 NUMBERS_ORIGIN = f'{MOCKSERVER_BASE_URL}/numbers'
