@@ -1,3 +1,5 @@
+import pytest
+
 from sinch.domains.voice.helpers.v2.svaml import Calls, Recording
 
 AWS_DESTINATION = {
@@ -33,6 +35,44 @@ def test_options_expects_all_fields():
         "recording_type": "INBOUND",
         "transcription_options": {"is_enabled": True, "locale": "es-ES"},
     }
+
+
+def test_options_expects_legacy_arguments_sent_as_is():
+    """Test that the deprecated string form is not converted."""
+    with pytest.warns(DeprecationWarning):
+        options = Recording.options(
+            "AWS", "s3://bucket/calls", "key:secret:eu-central-1", format="WAV"
+        )
+    assert options == {
+        "destination": "AWS",
+        "destination_url": "s3://bucket/calls",
+        "credentials": "key:secret:eu-central-1",
+        "format": "WAV",
+    }
+
+
+def test_options_expects_deprecation_warning_when_legacy_arguments():
+    """Test that the deprecated string form warns and names the replacement."""
+    with pytest.warns(DeprecationWarning, match="destination object"):
+        Recording.options("GCP", "gs://bucket/calls", "key:secret")
+
+
+def test_options_expects_no_warning_when_destination_object(recwarn):
+    """Test that the destination object form does not warn."""
+    Recording.options(AWS_DESTINATION)
+    assert not [w for w in recwarn if w.category is DeprecationWarning]
+
+
+def test_options_expects_type_error_when_legacy_arguments_missing():
+    """Test that the string form needs both url and credentials."""
+    with pytest.raises(TypeError, match="required"):
+        Recording.options("AWS")
+
+
+def test_options_expects_type_error_when_legacy_arguments_mixed_with_object():
+    """Test that url and credentials cannot be combined with an object."""
+    with pytest.raises(TypeError, match="only be used"):
+        Recording.options(AWS_DESTINATION, "s3://bucket/calls", "a:b:c")
 
 
 def test_start_expects_all_fields():
