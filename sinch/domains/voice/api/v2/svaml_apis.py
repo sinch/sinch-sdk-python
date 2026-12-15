@@ -122,12 +122,6 @@ class Svaml(BaseVoice):
 
         For detailed documentation, visit https://developers.sinch.com/docs/voice-2.0.
         """
-        warnings.warn(
-            "validate() is deprecated since 2.6.0; use validate_call() "
-            "instead. Will be removed in 3.0.",
-            DeprecationWarning,
-            stacklevel=2,
-        )
         events: UnsetOr[IncomingCallResponseEvents] = UNSET
         if not isinstance(on_hangup, Unset):
             events = IncomingCallResponseEvents(
