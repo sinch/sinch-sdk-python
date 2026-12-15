@@ -1,7 +1,10 @@
-from typing import TypedDict
+from typing import TypedDict, Union
 
 from typing_extensions import NotRequired
 
+from sinch.domains.voice.models.v2.svaml.types.recording_destination_dict import (
+    RecordingDestinationDict,
+)
 from sinch.domains.voice.models.v2.svaml.types.recording_destination_type import (
     RecordingDestinationType,
 )
@@ -17,9 +20,11 @@ from sinch.domains.voice.models.v2.svaml.types.transcription_options_dict import
 
 
 class RecordingOptionsDict(TypedDict):
-    destination: RecordingDestinationType
-    destination_url: str
-    credentials: str
+    destination: NotRequired[
+        Union[RecordingDestinationDict, RecordingDestinationType]
+    ]
+    destination_url: NotRequired[str]
+    credentials: NotRequired[str]
     format: NotRequired[RecordingFormatType]
     recording_type: NotRequired[RecordingType]
     transcription_options: NotRequired[TranscriptionOptionsDict]

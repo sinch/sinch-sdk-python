@@ -5,7 +5,7 @@ from sinch.core.models.internal.utils import strip_unset
 from sinch.core.sentinel import UNSET, UnsetOr
 from sinch.domains.voice.helpers.v2.svaml.internal.utils import as_commands
 from sinch.domains.voice.models.v2.svaml.types import (
-    RecordingDestinationType,
+    RecordingDestinationDict,
     RecordingFormatType,
     RecordingOptionsDict,
     RecordingType,
@@ -21,28 +21,31 @@ class Recording:
 
     @staticmethod
     def options(
-        destination: RecordingDestinationType,
-        url: str,
-        credentials: str,
+        destination: RecordingDestinationDict,
         *,
         format: UnsetOr[RecordingFormatType] = UNSET,
         recording_type: UnsetOr[RecordingType] = UNSET,
         transcription_options: UnsetOr[TranscriptionOptionsDict] = UNSET,
     ) -> RecordingOptionsDict:
         """
-        Recording options to store recordings in a third party storage.
+        Recording options to deliver the recording to a storage.
 
-        :param destination: Third party storage to deliver the recording to.
+        :param destination: The storage the recording is delivered to. Set
+            exactly one of the following keys, which selects the storage
+            service:
 
-            - ``AWS``: Amazon Web Services S3 bucket.
-            - ``GCP``: Google Cloud Platform Storage.
-            - ``AZURE``: Microsoft Azure Blob Storage.
-        :type destination: RecordingDestinationType
-        :param url: Destination URL for the recording. Use ``s3``, ``gs`` or
-            ``azure`` as schema for the URL, depending on the destination.
-        :type url: str
-        :param credentials: Credentials to third party storage.
-        :type credentials: str
+            - ``aws``: Amazon S3 bucket. Needs ``url`` (``s3://{bucketName}/{path}``),
+              ``credentials`` (an access key pair) and ``region``.
+            - ``gcp``: Google Cloud Storage bucket. Needs ``url``
+              (``gs://{bucketName}/{path}``) and ``credentials`` (an access
+              key pair).
+            - ``azure``: Azure Blob Storage container. Needs ``url``
+              (``azure://{storageAccountName}/{containerName}/{path}``) and
+              ``credentials`` (an account key).
+            - ``https``: Pre-signed URL the file is uploaded to with an HTTP
+              ``PUT`` request. Needs only ``url``, since no credentials are
+              used.
+        :type destination: RecordingDestinationDict
         :param format: Audio format for this recording. Defaults to ``MP3``.
 
             - ``MP3``: MPEG Audio Layer III compressed audio format.
@@ -57,9 +60,14 @@ class Recording:
         :type recording_type: UnsetOr[RecordingType]
         :param transcription_options: Configuration for automatic
             speech-to-text transcription of the recording: ``is_enabled``
-            (if true, the recording will be transcribed to text) and
+            (if true, the recording will be transcribed to text),
             ``locale`` (language code in BCP-47 format, defaults to
-            ``en-US``).
+            ``en-US``) and ``destination`` (the storage the transcript is
+            delivered to, with the same keys as ``destination`` above). When
+            ``destination`` is omitted, the transcript is stored next to the
+            recording, unless the recording uses an ``https`` destination:
+            a pre-signed URL points to a single file, so set ``destination``
+            to receive the transcript in that case.
         :type transcription_options: UnsetOr[TranscriptionOptionsDict]
         :returns: The recording options.
         :rtype: RecordingOptionsDict
@@ -69,8 +77,6 @@ class Recording:
             strip_unset(
                 {
                     "destination": destination,
-                    "destination_url": url,
-                    "credentials": credentials,
                     "format": format,
                     "recording_type": recording_type,
                     "transcription_options": transcription_options,

@@ -1,7 +1,8 @@
-from typing import Literal, Optional, Union
+from typing import Annotated, Literal, Union
 
 from pydantic import Field, StrictStr
 
+from sinch.core.models.internal.unions import ResolveUnion
 from sinch.domains.voice.models.v2.internal.base.base_model_configuration import (
     BaseModelConfiguration,
 )
@@ -105,22 +106,28 @@ class RecordingHttpsDestination(BaseModelConfiguration):
     )
 
 
-class RecordingDestination(BaseModelConfiguration):
-    """
-    The storage a recording or a transcript is delivered to. Exactly one
-    property must be set, and its name selects the storage service.
-    """
+class RecordingDestinationAws(BaseModelConfiguration):
+    aws: RecordingAwsDestination = Field(default=...)
 
-    aws: Optional[RecordingAwsDestination] = Field(
-        default=None, description="Amazon S3 bucket."
-    )
-    gcp: Optional[RecordingGcpDestination] = Field(
-        default=None, description="Google Cloud Storage bucket."
-    )
-    azure: Optional[RecordingAzureDestination] = Field(
-        default=None, description="Azure Blob Storage container."
-    )
-    https: Optional[RecordingHttpsDestination] = Field(
-        default=None,
-        description="Pre-signed URL the file is uploaded to with an HTTP `PUT` request.",
-    )
+
+class RecordingDestinationGcp(BaseModelConfiguration):
+    gcp: RecordingGcpDestination = Field(default=...)
+
+
+class RecordingDestinationAzure(BaseModelConfiguration):
+    azure: RecordingAzureDestination = Field(default=...)
+
+
+class RecordingDestinationHttps(BaseModelConfiguration):
+    https: RecordingHttpsDestination = Field(default=...)
+
+
+RecordingDestination = Annotated[
+    Union[
+        RecordingDestinationAws,
+        RecordingDestinationGcp,
+        RecordingDestinationAzure,
+        RecordingDestinationHttps,
+    ],
+    ResolveUnion(),
+]

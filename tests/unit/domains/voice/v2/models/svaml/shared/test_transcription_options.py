@@ -1,5 +1,5 @@
 from sinch.domains.voice.models.v2.svaml.shared.recording_destination import (
-    RecordingDestination,
+    RecordingDestinationHttps,
 )
 from sinch.domains.voice.models.v2.svaml.shared.transcription_options import (
     TranscriptionOptions,
@@ -16,7 +16,7 @@ def test_transcription_options_expects_parsed_input():
 
     assert model.is_enabled is True
     assert model.locale == "en-US"
-    assert isinstance(model.destination, RecordingDestination)
+    assert isinstance(model.destination, RecordingDestinationHttps)
     assert model.destination.https.url == "https://example.com/transcript"
 
     # Asserting aliases on dump by alias

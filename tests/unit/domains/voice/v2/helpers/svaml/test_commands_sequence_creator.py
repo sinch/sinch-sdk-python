@@ -11,14 +11,11 @@ from sinch.domains.voice.helpers.v2.svaml import (
     Messages,
     Recording,
 )
-from sinch.domains.voice.models.v2.calls.internal.request.start_call_request import (
-    StartCallRequest,
-)
 
 SAY = Messages.text("Hello", "Emma")
 PLAY = Messages.play("https://example.com/a.mp3")
 SSML = Messages.ssml("<speak>Hi</speak>", "Emma")
-OPTIONS = Recording.options("AWS", "s3://bucket/key", "access:secret")
+OPTIONS = Recording.options({"https": {"url": "https://example.com/rec.mp3"}})
 
 
 @pytest.mark.parametrize(

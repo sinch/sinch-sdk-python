@@ -12,6 +12,7 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 > - `[refactor]` — internal restructuring
 > - `[releasing]` — release infrastructure
 > - `[design]` — API design change
+> - `[breaking change]` — change that can break existing code
 > - `[tech]` — technical improvement
 
 ---
@@ -34,6 +35,9 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Voice V2 SVAML: `BridgeCallCommand` adds optional `call_name` to pick the call leg.
 - **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_failure`, run when the AMD detection fails.
 - **[feature]** Voice V2 SVAML: `TranscriptionOptions` adds `destination` (`RecordingDestination`).
+- **[feature]** Voice V2 SVAML: `RecordingOptions.destination` accepts a `RecordingDestination` (`aws`, `gcp`, `azure` or `https`), and `RecordingDestination` resolves to `RecordingDestinationAws`, `RecordingDestinationGcp`, `RecordingDestinationAzure` or `RecordingDestinationHttps`.
+- **[breaking change]** Voice V2 `Recording.options()` now takes a `RecordingDestinationDict` as its first argument, and the `url` and `credentials` positional arguments are removed, because the Voice API replaced the `destination` string (`AWS`, `GCP`, `AZURE`) with a destination object. Migrate `Recording.options("AWS", "s3://bucket/path", "ACCESS_KEY:SECRET_KEY:REGION")` to `Recording.options({"aws": {"url": "s3://bucket/path", "region": "REGION", "credentials": {"type": "ACCESS_KEY_PAIR", "access_key_pair": {"access_key": "ACCESS_KEY", "secret_key": "SECRET_KEY"}}}})`.
+- **[deprecation notice]** Voice V2 SVAML: `RecordingOptions.destination` as a string (`AWS`, `GCP`, `AZURE`), `destination_url` and `credentials` are deprecated in favour of a `destination` object. They still work in the models but will be removed in a future release.
 - **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.failed` event.
 - **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_no_beep`, run when a machine is detected but no beep is.
 - **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.no_beep` event.
