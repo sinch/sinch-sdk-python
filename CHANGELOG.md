@@ -28,6 +28,10 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
 - **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
 
+### Voice
+
+- **[feature]** Voice V2 `Call` adds optional `call_headers`: custom SIP headers of an inbound SIP call.
+
 ---
 
 ## v2.5.0 – 2026-11-19
