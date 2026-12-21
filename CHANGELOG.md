@@ -28,6 +28,11 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
 - **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
 
+### Voice
+
+- **[feature]** Voice V2 Batches: `BatchSummaryResponse` adds `failed`, the count of sessions never queued.
+- **[feature]** Voice V2 Batches: `SessionState` adds `FAILED`, for sessions whose parameters produced invalid commands.
+
 ---
 
 ## v2.5.0 – 2026-11-19

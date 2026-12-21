@@ -41,6 +41,10 @@ class BatchSummaryResponse(BaseModelConfiguration):
         default=...,
         description="Number of queued call sessions that were not initiated before the batch TTL (`ttlSeconds`) elapsed and therefore expired.",
     )
+    failed: StrictInt = Field(
+        default=...,
+        description="Number of call sessions that were never queued, because their parameter set produced invalid commands. These sessions have no calls.",
+    )
     ttl_seconds: Optional[StrictInt] = Field(
         default=None,
         alias="ttlSeconds",

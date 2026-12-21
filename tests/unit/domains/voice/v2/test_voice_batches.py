@@ -150,6 +150,7 @@ def test_batches_get_expects_correct_request(mock_sinch_client_voice, mocker):
             in_progress=1,
             completed=1,
             expired=0,
+            failed=0,
             requested_cps=10,
         )
     )
