@@ -16,6 +16,9 @@ from sinch.domains.conversation.models.v1.events.shared.comment_reply_event impo
 from sinch.domains.conversation.models.v1.events.shared.generic_event import (
     GenericEvent,
 )
+from sinch.domains.conversation.models.v1.events.shared.thread_control_event import (
+    ThreadControlEvent,
+)
 
 
 class ComposingAppEvent(BaseModelConfiguration):
@@ -46,6 +49,10 @@ class GenericAppEvent(BaseModelConfiguration):
     generic_event: GenericEvent
 
 
+class ThreadControlAppEvent(BaseModelConfiguration):
+    thread_control_event: ThreadControlEvent
+
+
 AppEvent = Annotated[
     Union[
         ComposingAppEvent,
@@ -55,6 +62,7 @@ AppEvent = Annotated[
         AgentJoinedAppEvent,
         AgentLeftAppEvent,
         GenericAppEvent,
+        ThreadControlAppEvent,
     ],
     ResolveUnion(),
 ]

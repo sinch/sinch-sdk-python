@@ -27,6 +27,7 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata`.
 - **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
 - **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
+- **[feature]** Events: `send` and `conversations.inject_event` accept a `thread_control_event` (WhatsApp).
 
 ---
 
