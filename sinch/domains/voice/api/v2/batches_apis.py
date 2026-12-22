@@ -52,7 +52,7 @@ class Batches(BaseVoice):
 
         The request contains a single set of SVAML commands describing the call flow, together with one `parameters` entry per call session to queue. Placeholders in the commands (prefixed with `@`) are substituted with the values of the matching `parameters` entry, so each session can be personalized without changing the command structure.
 
-        Each parameter set is applied to the commands and the resulting commands are validated. If no parameter set produces valid commands, the request is rejected with `400`. Otherwise the batch is accepted and only the sessions with valid commands are queued. Each parameter set that produced invalid commands (for example a placeholder that resolves to an invalid phone number) is recorded as a session in the `FAILED` state, with its parameters and no calls. `FAILED` sessions are counted in the summary's `failed` count and listed in the batch details.
+        Each parameter set is applied to the commands and the resulting commands are validated. If no parameter set produces valid commands, the request is rejected with `400`. Otherwise the batch is accepted and only the sessions with valid commands are queued. Each parameter set that produced invalid commands (for example a placeholder that resolves to an invalid phone number) is recorded as a session in the `FAILED` state, with its parameters and no calls. `FAILED` sessions are counted in the summary's `failed` count and listed in the batch details. To find invalid parameter sets before creating a batch, use :meth:`sinch.domains.voice.api.v2.svaml_apis.Svaml.validate_batch`.
 
         Queued sessions are initiated asynchronously, paced according to `batch_options`.
 
