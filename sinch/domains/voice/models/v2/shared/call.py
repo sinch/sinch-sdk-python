@@ -9,9 +9,11 @@ from sinch.domains.voice.models.v2.internal.base.base_model_configuration import
 from sinch.domains.voice.models.v2.shared.call_destination import (
     CallDestination,
 )
-from sinch.domains.voice.models.v2.shared.call_header import CallHeader
 from sinch.domains.voice.models.v2.shared.call_origin import CallOrigin
 from sinch.domains.voice.models.v2.shared.money import Money
+from sinch.domains.voice.models.v2.shared.received_call_header import (
+    ReceivedCallHeader,
+)
 from sinch.domains.voice.models.v2.types.call_direction import CallDirection
 from sinch.domains.voice.models.v2.types.call_reason import CallReason
 from sinch.domains.voice.models.v2.types.call_result import CallResult
@@ -90,7 +92,7 @@ class Call(BaseModelConfiguration):
         alias="callRate",
         description="The rate charged for this call, expressed as a monetary amount per minute in the specified currency.",
     )
-    call_headers: Optional[conlist(CallHeader)] = Field(
+    call_headers: Optional[conlist(ReceivedCallHeader)] = Field(
         default=None,
         alias="callHeaders",
         description="Custom SIP headers received with an inbound SIP call: the `X-` headers the caller put on the `INVITE`, in the order they were received. The same key can appear more than once.\n\nOnly custom headers are included. Standard SIP headers, such as `From`, `To` or `Via`, and the `X-` headers added by the Sinch platform are left out. Of the custom headers, only the first 16 whose key and value are each at most 255 characters long are included.\n\nPresent only in sinch events of inbound SIP calls that carried custom headers, not returned for other calls. If no header value was provided in the original request, `value` is an empty string.",

@@ -30,7 +30,7 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 ### Voice
 
-- **[feature]** Voice V2 `Call` adds optional `call_headers`: custom SIP headers of an inbound SIP call.
+- **[feature]** Voice V2 `Call` adds optional `call_headers`.
 
 ---
 

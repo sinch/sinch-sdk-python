@@ -1,7 +1,7 @@
 from datetime import datetime, timezone
 
 from sinch.domains.voice.models.v2.shared.call import Call
-from sinch.domains.voice.models.v2.shared.call_header import CallHeader
+from sinch.domains.voice.models.v2.shared.received_call_header import ReceivedCallHeader
 from sinch.domains.voice.models.v2.shared.money import Money
 from sinch.domains.voice.models.v2.shared.phone import Phone
 
@@ -60,7 +60,7 @@ def test_call_expects_parsed_input():
     assert isinstance(model.call_rate, Money)
     assert model.call_rate.amount == "0.0123"
     assert len(model.call_headers) == 2
-    assert isinstance(model.call_headers[0], CallHeader)
+    assert isinstance(model.call_headers[0], ReceivedCallHeader)
     assert model.call_headers[0].key == "X-Correlation-Id"
     assert model.call_headers[0].value == "12345"
     assert model.call_headers[1].value == ""
