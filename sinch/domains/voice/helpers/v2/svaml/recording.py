@@ -1,10 +1,12 @@
+import warnings
 from collections.abc import Sequence
-from typing import Union, cast
+from typing import Optional, Union, cast, overload
 
 from sinch.core.models.internal.utils import strip_unset
 from sinch.core.sentinel import UNSET, UnsetOr
 from sinch.domains.voice.helpers.v2.svaml.internal.utils import as_commands
 from sinch.domains.voice.models.v2.svaml.types import (
+    RecordingDestinationDict,
     RecordingDestinationType,
     RecordingFormatType,
     RecordingOptionsDict,
@@ -19,6 +21,17 @@ from sinch.domains.voice.models.v2.svaml.types import (
 class Recording:
     """Helpers to build the call recording SVAML commands."""
 
+    @overload
+    @staticmethod
+    def options(
+        destination: RecordingDestinationDict,
+        *,
+        format: UnsetOr[RecordingFormatType] = UNSET,
+        recording_type: UnsetOr[RecordingType] = UNSET,
+        transcription_options: UnsetOr[TranscriptionOptionsDict] = UNSET,
+    ) -> RecordingOptionsDict: ...
+
+    @overload
     @staticmethod
     def options(
         destination: RecordingDestinationType,
@@ -28,21 +41,56 @@ class Recording:
         format: UnsetOr[RecordingFormatType] = UNSET,
         recording_type: UnsetOr[RecordingType] = UNSET,
         transcription_options: UnsetOr[TranscriptionOptionsDict] = UNSET,
+    ) -> RecordingOptionsDict: ...
+
+    @staticmethod
+    def options(
+        destination: Union[RecordingDestinationDict, RecordingDestinationType],
+        url: Optional[str] = None,
+        credentials: Optional[str] = None,
+        *,
+        format: UnsetOr[RecordingFormatType] = UNSET,
+        recording_type: UnsetOr[RecordingType] = UNSET,
+        transcription_options: UnsetOr[TranscriptionOptionsDict] = UNSET,
     ) -> RecordingOptionsDict:
         """
-        Recording options to store recordings in a third party storage.
+        Recording options to deliver the recording to a storage.
 
-        :param destination: Third party storage to deliver the recording to.
+        :param destination: The storage the recording is delivered to. Set
+            exactly one of the following keys, which selects the storage
+            service:
 
-            - ``AWS``: Amazon Web Services S3 bucket.
-            - ``GCP``: Google Cloud Platform Storage.
-            - ``AZURE``: Microsoft Azure Blob Storage.
-        :type destination: RecordingDestinationType
-        :param url: Destination URL for the recording. Use ``s3``, ``gs`` or
-            ``azure`` as schema for the URL, depending on the destination.
-        :type url: str
-        :param credentials: Credentials to third party storage.
-        :type credentials: str
+            - ``aws``: Amazon S3 bucket. Needs ``url`` (``s3://{bucketName}/{path}``),
+              ``credentials`` (an access key pair) and ``region``.
+            - ``gcp``: Google Cloud Storage bucket. Needs ``url``
+              (``gs://{bucketName}/{path}``) and ``credentials`` (an access
+              key pair).
+            - ``azure``: Azure Blob Storage container. Needs ``url``
+              (``azure://{storageAccountName}/{containerName}/{path}``) and
+              ``credentials`` (an account key).
+            - ``https``: Pre-signed URL the file is uploaded to with an HTTP
+              ``PUT`` request. Needs only ``url``, since no credentials are
+              used.
+
+            The deprecated form ``options(destination, url, credentials)``
+            is still accepted: ``destination`` is then ``AWS``, ``GCP`` or
+            ``AZURE``. It is sent as is, the Voice API no longer accepts it,
+            and it emits a ``DeprecationWarning``.
+        :type destination: Union[RecordingDestinationDict, RecordingDestinationType]
+        :param url: Destination URL of the recording. Only for the deprecated
+            string form of ``destination``.
+
+            .. deprecated:: 2.6.0
+                Set the ``url`` inside the ``destination`` object. This
+                parameter will be removed in 3.0.
+        :type url: Optional[str]
+        :param credentials: Credentials to the storage. Only for the
+            deprecated string form of ``destination``.
+
+            .. deprecated:: 2.6.0
+                Set the ``credentials`` inside the ``destination`` object.
+                This parameter will be removed in 3.0.
+        :type credentials: Optional[str]
         :param format: Audio format for this recording. Defaults to ``MP3``.
 
             - ``MP3``: MPEG Audio Layer III compressed audio format.
@@ -57,20 +105,48 @@ class Recording:
         :type recording_type: UnsetOr[RecordingType]
         :param transcription_options: Configuration for automatic
             speech-to-text transcription of the recording: ``is_enabled``
-            (if true, the recording will be transcribed to text) and
+            (if true, the recording will be transcribed to text),
             ``locale`` (language code in BCP-47 format, defaults to
-            ``en-US``).
+            ``en-US``) and ``destination`` (the storage the transcript is
+            delivered to, with the same keys as ``destination`` above). When
+            ``destination`` is omitted, the transcript is stored next to the
+            recording, unless the recording uses an ``https`` destination:
+            a pre-signed URL points to a single file, so set ``destination``
+            to receive the transcript in that case.
         :type transcription_options: UnsetOr[TranscriptionOptionsDict]
         :returns: The recording options.
         :rtype: RecordingOptionsDict
+        :raises TypeError: If ``url`` or ``credentials`` are mixed with a
+            destination object, or missing with the string form.
         """
+        if isinstance(destination, str):
+            if url is None or credentials is None:
+                raise TypeError(
+                    "url and credentials are required when destination is a "
+                    "string."
+                )
+            warnings.warn(
+                "Recording.options(destination, url, credentials) with a "
+                "string destination is deprecated since 2.6.0; pass a "
+                "destination object instead. "
+                "It will be removed in 3.0.",
+                DeprecationWarning,
+                stacklevel=2,
+            )
+        elif url is not None or credentials is not None:
+            raise TypeError(
+                "url and credentials can only be used when destination is a "
+                "string."
+            )
         return cast(
             RecordingOptionsDict,
             strip_unset(
                 {
                     "destination": destination,
-                    "destination_url": url,
-                    "credentials": credentials,
+                    "destination_url": url if url is not None else UNSET,
+                    "credentials": (
+                        credentials if credentials is not None else UNSET
+                    ),
                     "format": format,
                     "recording_type": recording_type,
                     "transcription_options": transcription_options,

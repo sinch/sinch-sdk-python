@@ -5,7 +5,7 @@ This code is related to [Mask a Phone Call (Number Masking)](https://developers.
 It connects two parties through your Sinch number so neither sees the other's real phone number, using the Voice API
 v2 through the [Sinch Python SDK](https://github.com/sinch/sinch-sdk-python):
 
-- [validate.py](validate.py) checks the masking SVAML that `server.py` returns with `POST /svaml/validate` in `STRICT`
+- [validate.py](validate.py) checks the masking SVAML that `server.py` returns with `POST /svaml/validate/calls` in `STRICT`
   mode, using the same rules as a live call (no phone needed).
 - [server.py](server.py) is a webhook server that, on `call.incoming`, answers Party A, plays a hold greeting, adds
   Party A to a bridge and dials `DESTINATION_NUMBER` (Party B) from the Sinch number.

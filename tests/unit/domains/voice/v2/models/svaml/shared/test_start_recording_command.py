@@ -6,9 +6,7 @@ from sinch.domains.voice.models.v2.svaml.shared.start_recording_command import (
 )
 
 RECORDING_OPTIONS = {
-    "destination": "AWS",
-    "destination_url": "s3://bucket/calls",
-    "credentials": "secret",
+    "destination": {"https": {"url": "https://example.com/recording.mp3"}}
 }
 
 
@@ -23,13 +21,17 @@ def test_start_recording_command_expects_parsed_input():
 
     assert model.command == "startRecording"
     assert model.recording_name == "customer-support-recording"
-    assert model.recording_options.destination == "AWS"
+    assert model.recording_options.destination.https.url == (
+        "https://example.com/recording.mp3"
+    )
     assert model.events.on_failure[0].command == "hangup"
 
     # Asserting aliases on dump by alias
     alias_dump = model.model_dump(by_alias=True, exclude_none=True)
     assert alias_dump["recordingName"] == "customer-support-recording"
-    assert alias_dump["recordingOptions"]["destination"] == "AWS"
+    assert alias_dump["recordingOptions"]["destination"] == {
+        "https": {"url": "https://example.com/recording.mp3"}
+    }
 
 
 def test_start_recording_command_expects_all_optionals_default_to_none():

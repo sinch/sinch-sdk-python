@@ -7,6 +7,52 @@ from sinch.domains.voice.helpers.v2.svaml import (
     CommandsSequenceCreator,
     Recording,
 )
+from sinch.domains.voice.models.v2.svaml.types import RecordingDestinationDict
+
+
+def build_storage_destination(
+    url: str, credentials: str
+) -> RecordingDestinationDict:
+    """Build the recording destination, inferring the storage from the URL scheme."""
+    if url.startswith("s3://"):
+        access_key, secret_key, region = credentials.split(":")
+        return {
+            "aws": {
+                "url": url,
+                "region": region,
+                "credentials": {
+                    "type": "ACCESS_KEY_PAIR",
+                    "access_key_pair": {
+                        "access_key": access_key,
+                        "secret_key": secret_key,
+                    },
+                },
+            }
+        }
+    if url.startswith("gs://"):
+        access_key, secret_key = credentials.split(":")
+        return {
+            "gcp": {
+                "url": url,
+                "credentials": {
+                    "type": "ACCESS_KEY_PAIR",
+                    "access_key_pair": {
+                        "access_key": access_key,
+                        "secret_key": secret_key,
+                    },
+                },
+            }
+        }
+    return {
+        "azure": {
+            "url": url,
+            "credentials": {
+                "type": "ACCOUNT_KEY",
+                "account_key": {"secret_key": credentials},
+            },
+        }
+    }
+
 
 load_dotenv()
 
@@ -24,13 +70,9 @@ storage_credentials = (
     os.environ.get("STORAGE_CREDENTIALS") or "MY_STORAGE_CREDENTIALS"
 )
 
-# Infer the storage provider from the destination URL scheme
-if storage_destination_url.startswith("s3://"):
-    storage_destination = "AWS"
-elif storage_destination_url.startswith("gs://"):
-    storage_destination = "GCP"
-else:
-    storage_destination = "AZURE"
+storage_destination = build_storage_destination(
+    storage_destination_url, storage_credentials
+)
 
 sinch_client = SinchClient(
     project_id=project_id,
@@ -50,8 +92,6 @@ commands = CommandsSequenceCreator().dial(
     .recording(
         Recording.options(
             storage_destination,
-            storage_destination_url,
-            storage_credentials,
             format="MP3",
             recording_type="COMBINED",
             transcription_options={"is_enabled": True, "locale": "en-US"},
@@ -68,7 +108,7 @@ commands = CommandsSequenceCreator().dial(
 
 print(
     f"Calling {destination_number} with recording enabled "
-    f"({storage_destination}) ..."
+    f"({storage_destination_url}) ..."
 )
 
 response = sinch_client.voice.v2.calls.start(commands=commands)

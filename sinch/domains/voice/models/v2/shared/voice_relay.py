@@ -39,6 +39,6 @@ class VoiceRelayDetails(BaseModelConfiguration):
 class VoiceRelay(BaseModelConfiguration):
     type: Literal["VOICE_RELAY"] = Field(
         default="VOICE_RELAY",
-        description="Connects to the Voice Relay service to enable STT and TTS services...",
+        description="Connects the call to the Voice Relay service for speech-to-text and text-to-speech.",
     )
     voice_relay: VoiceRelayDetails = Field(default=..., alias="voiceRelay")

@@ -35,11 +35,11 @@ class BatchSummaryResponse(BaseModelConfiguration):
     )
     completed: StrictInt = Field(
         default=...,
-        description="Number of call sessions that have completed successfully.",
+        description="Number of call sessions that have ended, whatever the result of their calls. Busy, rejected and failed calls are counted here too.",
     )
     expired: StrictInt = Field(
         default=...,
-        description="Number of queued call sessions that were not initiated before the batch TTL (`ttlSeconds`) elapsed and therefore expired.",
+        description="Number of queued call sessions that were never initiated, because the batch TTL (`ttlSeconds`) elapsed or the batch was stopped.",
     )
     failed: StrictInt = Field(
         default=...,

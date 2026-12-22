@@ -1,4 +1,3 @@
-
 import pytest
 
 from tests.conftest import json_http_response
@@ -47,7 +46,7 @@ def mock_error_response():
             "type": "https://api.sinch.com/docs/errors/bad-request",
             "title": "Bad Request",
             "detail": "The request body is invalid or malformed.",
-            "instance": "/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/svaml/validate",
+            "instance": "/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/svaml/validate/calls",
         },
         headers={"Content-Type": "application/problem+json"},
     )
@@ -56,7 +55,7 @@ def mock_error_response():
 def test_build_url_expects_correct_url(endpoint, mock_sinch_client_voice):
     """Test that the URL is built correctly."""
     assert endpoint.build_url(mock_sinch_client_voice) == (
-        "https://voice.api.sinch.com/v2/projects/test_project_id/svaml/validate"
+        "https://voice.api.sinch.com/v2/projects/test_project_id/svaml/validate/calls"
     )
 
 
@@ -87,7 +86,9 @@ def test_request_body_accepts_none_fields_and_exclude_unset_fields():
         "test_project_id",
         ValidateSvamlRequest(svaml={"commands": [{"command": "answer"}]}),
     )
-    body_without_validation_type = endpoint_without_validation_type.build_body().data
+    body_without_validation_type = (
+        endpoint_without_validation_type.build_body().data
+    )
     assert "validationType" not in body_without_validation_type
 
 

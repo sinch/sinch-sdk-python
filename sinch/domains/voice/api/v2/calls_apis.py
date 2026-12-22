@@ -7,6 +7,7 @@ from sinch.core.pagination import LinkBasedPaginator, Paginator
 from sinch.core.sentinel import UNSET, UnsetOr
 from sinch.domains.voice.helpers.v2.svaml.internal.utils import as_commands
 from sinch.domains.voice.api.v2.base.base_voice import BaseVoice
+from sinch.domains.voice.api.v2.call_logs_apis import CallLogs
 from sinch.domains.voice.api.v2.internal.calls_endpoints import (
     GetCallByIdEndpoint,
     ListCallsEndpoint,
@@ -45,6 +46,10 @@ from sinch.domains.voice.models.v2.types.call_type import CallType
 
 
 class Calls(BaseVoice):
+    def __init__(self, sinch):
+        super().__init__(sinch)
+        self.logs = CallLogs(self._sinch)
+
     def start(
         self,
         commands: Union[SvamlCommandDict, Sequence[SvamlCommandDict]],
@@ -55,7 +60,7 @@ class Calls(BaseVoice):
         """
         Create a new outbound call session, associated to the project's default service or to the service specified in the `serviceId` query parameter.
 
-        :param commands: (required) SVAML commands describing the call flow.
+        :param commands: (required) SVAML commands describing the call flow. Contains at least one command.
         :type commands: Union[SvamlCommandDict, Sequence[SvamlCommandDict]]
         :param service_id: (optional) The ID of the service to use for the call. If omitted, the project's default service is used.
         :type service_id: Optional[str]
