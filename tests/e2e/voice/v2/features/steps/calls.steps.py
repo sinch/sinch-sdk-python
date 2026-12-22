@@ -4,6 +4,15 @@ from sinch.domains.voice.helpers.v2.svaml import CommandsSequenceCreator
 from sinch.domains.voice.models.v2.calls.response.start_call_response import (
     StartCallResponse,
 )
+from sinch.domains.voice.models.v2.calls.response.list_call_logs_response import (
+    ListCallLogsResponse,
+)
+from sinch.domains.voice.models.v2.calls.shared import (
+    CallLogEntryCallAnswered,
+    CallLogEntryCallEnded,
+    CallLogEntryCallInitiated,
+    CallLogEntryCalloutApiResponse,
+)
 from sinch.domains.voice.models.v2.shared.call import Call
 
 @given('the Voice-V2 service "Calls" is available')
@@ -144,3 +153,29 @@ def step_interact_by_call_name(context):
     )
 
 
+@when('I send a request to list the logs of a call')
+def step_list_call_logs(context):
+    context.response = context.calls.logs.list(
+        call_id='01HZXK8FQNPMR8VD3JW9YF2C5A'
+    )
+
+
+@then('the response contains the call log entries')
+def step_validate_call_logs(context):
+    data: ListCallLogsResponse = context.response
+    assert isinstance(data, ListCallLogsResponse)
+    assert [type(entry) for entry in data.logs] == [
+        CallLogEntryCalloutApiResponse,
+        CallLogEntryCallInitiated,
+        CallLogEntryCallAnswered,
+        CallLogEntryCallEnded,
+    ]
+    api_response, initiated, _, ended = data.logs
+    assert api_response.payload.response_code == 200
+    assert api_response.payload.response_time_ms == 42
+    assert initiated.payload.call_type == 'PHONE'
+    assert initiated.payload.from_ == '+12015555555'
+    assert initiated.payload.to == '+12017777777'
+    assert initiated.payload.call_name == 'audio-notification'
+    assert ended.payload.result == 'COMPLETED'
+    assert ended.payload.reason == 'CALLEE_HANGUP'

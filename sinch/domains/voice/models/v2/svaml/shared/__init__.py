@@ -42,8 +42,27 @@ from sinch.domains.voice.models.v2.svaml.shared.pause_command import (
 from sinch.domains.voice.models.v2.svaml.shared.recording_events import (
     RecordingEvents,
 )
+from sinch.domains.voice.models.v2.svaml.shared.recording_destination import (
+    RecordingAccessKeyPair,
+    RecordingAccountKey,
+    RecordingAwsCredentials,
+    RecordingAwsDestination,
+    RecordingAzureCredentials,
+    RecordingAzureDestination,
+    RecordingDestination,
+    RecordingDestinationAws,
+    RecordingDestinationAzure,
+    RecordingDestinationGcp,
+    RecordingDestinationHttps,
+    RecordingGcpCredentials,
+    RecordingGcpDestination,
+    RecordingHttpsDestination,
+)
 from sinch.domains.voice.models.v2.svaml.shared.recording_options import (
     RecordingOptions,
+)
+from sinch.domains.voice.models.v2.svaml.shared.send_dtmf_command import (
+    SendDtmfCommand,
 )
 from sinch.domains.voice.models.v2.svaml.shared.start_recording_command import (
     StartRecordingCommand,
@@ -56,6 +75,9 @@ from sinch.domains.voice.models.v2.svaml.shared.stop_recording_command import (
 )
 from sinch.domains.voice.models.v2.svaml.shared.svaml_command import (
     SvamlCommand,
+)
+from sinch.domains.voice.models.v2.svaml.shared.svaml_batch_input import (
+    SvamlBatchInput,
 )
 from sinch.domains.voice.models.v2.svaml.shared.svaml_input import SvamlInput
 from sinch.domains.voice.models.v2.svaml.shared.transcription_options import (
@@ -82,12 +104,28 @@ __all__ = [
     "Play",
     "PlayMessage",
     "RecordingEvents",
+    "RecordingAccessKeyPair",
+    "RecordingAccountKey",
+    "RecordingAwsCredentials",
+    "RecordingAwsDestination",
+    "RecordingAzureCredentials",
+    "RecordingAzureDestination",
+    "RecordingDestination",
+    "RecordingDestinationAws",
+    "RecordingDestinationAzure",
+    "RecordingDestinationGcp",
+    "RecordingDestinationHttps",
+    "RecordingGcpCredentials",
+    "RecordingGcpDestination",
+    "RecordingHttpsDestination",
     "RecordingOptions",
     "Say",
     "SayMessage",
+    "SendDtmfCommand",
     "StartRecordingCommand",
     "StopMessagesCommand",
     "StopRecordingCommand",
+    "SvamlBatchInput",
     "SvamlCommand",
     "SvamlInput",
     "TranscriptionOptions",

@@ -12,7 +12,7 @@ with a JSON transcript file:
   recording notice.
 
 The storage provider is inferred from the `STORAGE_DESTINATION_URL` scheme: `s3://` → AWS, `gs://` → GCP, anything
-else → Azure.
+else → Azure. The scripts build the `aws`, `gcp` or `azure` recording destination from it and from `STORAGE_CREDENTIALS`.
 
 ## Requirements
 
@@ -35,7 +35,7 @@ else → Azure.
    - `SINCH_NUMBER`: your Sinch number, in E.164 format (e.g. `+14045001000`)
    - `DESTINATION_NUMBER`: the number to call with `trigger_call.py`, in E.164 format (e.g. `+14155551234`)
    - `STORAGE_DESTINATION_URL`: the bucket path where recordings are uploaded (e.g. `s3://my-voice-recordings/recordings/`)
-   - `STORAGE_CREDENTIALS`: the storage credentials. For AWS, exactly `ACCESS_KEY:SECRET_KEY:REGION`
+   - `STORAGE_CREDENTIALS`: the storage credentials. `ACCESS_KEY:SECRET_KEY:REGION` for AWS, `ACCESS_KEY:SECRET_KEY` for GCP, the account key for Azure
    - `PORT` (optional, default `8081`): the local server port
 
 2. **Install dependencies**  

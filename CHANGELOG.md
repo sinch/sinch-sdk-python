@@ -12,6 +12,7 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 > - `[refactor]` — internal restructuring
 > - `[releasing]` — release infrastructure
 > - `[design]` — API design change
+> - `[breaking change]` — change that can break existing code
 > - `[tech]` — technical improvement
 
 ---
@@ -30,8 +31,25 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 ### Voice
 
+- **[feature]** Voice V2 SVAML: new `sendDtmf` command (`SendDtmfCommand`, `SendDtmfCommandDict`).
+- **[feature]** Voice V2 SVAML: `BridgeCallCommand` adds optional `call_name` to pick the call leg.
+- **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_failure`, run when the AMD detection fails.
+- **[feature]** Voice V2 SVAML: `TranscriptionOptions` adds `destination` (`RecordingDestination`).
+- **[feature]** Voice V2 SVAML: `RecordingOptions.destination` accepts a `RecordingDestination` (`aws`, `gcp`, `azure` or `https`), and `RecordingDestination` resolves to `RecordingDestinationAws`, `RecordingDestinationGcp`, `RecordingDestinationAzure` or `RecordingDestinationHttps`.
+- **[breaking change]** Voice V2 API (public preview): `recordingOptions.destination` is now an object (`aws`, `gcp`, `azure` or `https`) instead of the string `AWS`, `GCP` or `AZURE`, and the API no longer accepts the string, nor `destinationUrl` and `credentials` as the way to set the storage. This is a breaking change of the API, not of the SDK: the SDK keeps accepting the old form, but a request built with it is rejected by the API, so migrate to `destination` as an object.
+- **[deprecation notice]** Voice V2 `Recording.options(destination, url, credentials)` with `destination` as a string (`AWS`, `GCP`, `AZURE`) is deprecated in favour of `Recording.options(destination)` with a `RecordingDestinationDict`. Both forms are accepted, but the deprecated one is sent as is and the Voice API rejects it, so migrate your calls. It will be removed in 3.0. Example: `Recording.options("AWS", "s3://bucket/path", "ACCESS_KEY:SECRET_KEY:REGION")` becomes `Recording.options({"aws": {"url": "s3://bucket/path", "region": "REGION", "credentials": {"type": "ACCESS_KEY_PAIR", "access_key_pair": {"access_key": "ACCESS_KEY", "secret_key": "SECRET_KEY"}}}})`.
+- **[deprecation notice]** Voice V2 SVAML: `RecordingOptions.destination` as a string (`AWS`, `GCP`, `AZURE`), `destination_url` and `credentials` are deprecated in favour of a `destination` object. They still work in the models but will be removed in a future release.
+- **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.failed` event.
+- **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_no_beep`, run when a machine is detected but no beep is.
+- **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.no_beep` event.
+- **[feature]** Voice V2 SVAML helpers: new `Calls.send_dtmf()` and `CommandsSequenceCreator.send_dtmf()`; `Calls.bridge_call()` takes the optional `call_name`; `Amd.activate()` takes `on_no_beep` and `on_failure`.
+- **[feature]** Voice V2 SVAML: new `Svaml.validate_call()` (`POST /svaml/validate/calls`) to validate the SVAML of a single call.
+- **[feature]** Voice V2 SVAML: new `Svaml.validate_batch()` (`POST /svaml/validate/batches`) to validate the SVAML of a batch of calls (`SvamlBatchInput`, `ValidateSvamlBatchRequest`).
+- **[deprecation notice]** Voice V2: `Svaml.validate()` is deprecated in favour of `Svaml.validate_call()`; it still works but will be removed in 3.0.
+- **[feature]** Voice V2 Calls: new `Calls.logs.list()` (`GET /calls/{callId}/logs`) to list the log entries of a call.
 - **[feature]** Voice V2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, now returned by the API.
 - **[deprecation notice]** Voice V2 `CallResult`: `NO_ANSWER`, `CANCEL` deprecated, removed in 3.0.
+
 
 ---
 

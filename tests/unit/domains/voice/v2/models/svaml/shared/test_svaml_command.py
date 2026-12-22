@@ -19,9 +19,14 @@ from sinch.domains.voice.models.v2.svaml.shared.menu_command import MenuCommand
 from sinch.domains.voice.models.v2.svaml.shared.messages_command import (
     MessagesCommand,
 )
-from sinch.domains.voice.models.v2.svaml.shared.pause_command import PauseCommand
+from sinch.domains.voice.models.v2.svaml.shared.pause_command import (
+    PauseCommand,
+)
 from sinch.domains.voice.models.v2.svaml.shared.custom_event_command import (
     CustomEventCommand,
+)
+from sinch.domains.voice.models.v2.svaml.shared.send_dtmf_command import (
+    SendDtmfCommand,
 )
 from sinch.domains.voice.models.v2.svaml.shared.start_recording_command import (
     StartRecordingCommand,
@@ -32,7 +37,9 @@ from sinch.domains.voice.models.v2.svaml.shared.stop_messages_command import (
 from sinch.domains.voice.models.v2.svaml.shared.stop_recording_command import (
     StopRecordingCommand,
 )
-from sinch.domains.voice.models.v2.svaml.shared.svaml_command import SvamlCommand
+from sinch.domains.voice.models.v2.svaml.shared.svaml_command import (
+    SvamlCommand,
+)
 
 adapter = TypeAdapter(SvamlCommand)
 
@@ -70,9 +77,9 @@ SAY_MESSAGE = {"type": "SAY", "say": {"text": "Hello", "voiceName": "Emma"}}
             {
                 "command": "startRecording",
                 "recordingOptions": {
-                    "destination": "AWS",
-                    "destinationUrl": "s3://bucket/calls",
-                    "credentials": "secret",
+                    "destination": {
+                        "https": {"url": "https://example.com/recording.mp3"}
+                    },
                 },
             },
             StartRecordingCommand,
@@ -94,6 +101,14 @@ SAY_MESSAGE = {"type": "SAY", "say": {"text": "Hello", "voiceName": "Emma"}}
             MenuCommand,
         ),
         ({"command": "gotoMenu", "menuName": "main"}, GotoMenuCommand),
+        (
+            {
+                "command": "sendDtmf",
+                "sequence": "1w2w3#",
+                "callName": "origin",
+            },
+            SendDtmfCommand,
+        ),
         (
             {
                 "command": "webhook",

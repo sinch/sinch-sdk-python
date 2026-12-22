@@ -21,7 +21,7 @@ class ServiceResponse(BaseModelConfiguration):
     service_secret: StrictStr = Field(
         default=...,
         alias="serviceSecret",
-        description="The secret of the service.",
+        description="The secret that signs the webhook requests sent for this service. See *Request signing* on the Call webhook operation. Keep it confidential.",
     )
     project_id: StrictStr = Field(
         default=..., alias="projectId", description="The ID of the project."
