@@ -60,7 +60,7 @@ class Calls(BaseVoice):
         """
         Create a new outbound call session, associated to the project's default service or to the service specified in the `serviceId` query parameter.
 
-        :param commands: (required) SVAML commands describing the call flow.
+        :param commands: (required) SVAML commands describing the call flow. Contains at least one command.
         :type commands: Union[SvamlCommandDict, Sequence[SvamlCommandDict]]
         :param service_id: (optional) The ID of the service to use for the call. If omitted, the project's default service is used.
         :type service_id: Optional[str]

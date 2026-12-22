@@ -47,6 +47,9 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Voice V2 SVAML: new `Svaml.validate_batch()` (`POST /svaml/validate/batches`) to validate the SVAML of a batch of calls (`SvamlBatchInput`, `ValidateSvamlBatchRequest`).
 - **[deprecation notice]** Voice V2: `Svaml.validate()` is deprecated in favour of `Svaml.validate_call()`; it still works but will be removed in 3.0.
 - **[feature]** Voice V2 Calls: new `Calls.logs.list()` (`GET /calls/{callId}/logs`) to list the log entries of a call.
+- **[feature]** Voice V2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, now returned by the API.
+- **[deprecation notice]** Voice V2 `CallResult`: `NO_ANSWER`, `CANCEL` deprecated, removed in 3.0.
+
 
 ---
 
