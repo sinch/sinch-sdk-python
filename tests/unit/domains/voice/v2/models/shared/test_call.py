@@ -1,5 +1,7 @@
 from datetime import datetime, timezone
 
+import pytest
+
 from sinch.domains.voice.models.v2.shared.call import Call
 from sinch.domains.voice.models.v2.shared.received_call_header import ReceivedCallHeader
 from sinch.domains.voice.models.v2.shared.money import Money

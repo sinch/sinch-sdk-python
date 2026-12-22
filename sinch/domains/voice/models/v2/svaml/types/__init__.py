@@ -56,6 +56,18 @@ from sinch.domains.voice.models.v2.svaml.types.named_menu_item_dict import (
 from sinch.domains.voice.models.v2.svaml.types.pause_command_dict import (
     PauseCommandDict,
 )
+from sinch.domains.voice.models.v2.svaml.types.recording_destination_dict import (
+    RecordingAccessKeyPairDict,
+    RecordingAccountKeyDict,
+    RecordingAwsCredentialsDict,
+    RecordingAwsDestinationDict,
+    RecordingAzureCredentialsDict,
+    RecordingAzureDestinationDict,
+    RecordingDestinationDict,
+    RecordingGcpCredentialsDict,
+    RecordingGcpDestinationDict,
+    RecordingHttpsDestinationDict,
+)
 from sinch.domains.voice.models.v2.svaml.types.recording_destination_type import (
     RecordingDestinationType,
 )
@@ -70,6 +82,9 @@ from sinch.domains.voice.models.v2.svaml.types.recording_options_dict import (
 )
 from sinch.domains.voice.models.v2.svaml.types.recording_type import (
     RecordingType,
+)
+from sinch.domains.voice.models.v2.svaml.types.send_dtmf_command_dict import (
+    SendDtmfCommandDict,
 )
 from sinch.domains.voice.models.v2.svaml.types.start_recording_command_dict import (
     StartRecordingCommandDict,
@@ -111,13 +126,24 @@ __all__ = [
     "PauseCommandDict",
     "PlayDict",
     "PlayMessageDict",
+    "RecordingAccessKeyPairDict",
+    "RecordingAccountKeyDict",
+    "RecordingAwsCredentialsDict",
+    "RecordingAwsDestinationDict",
+    "RecordingAzureCredentialsDict",
+    "RecordingAzureDestinationDict",
+    "RecordingDestinationDict",
     "RecordingDestinationType",
+    "RecordingGcpCredentialsDict",
+    "RecordingGcpDestinationDict",
+    "RecordingHttpsDestinationDict",
     "RecordingEventsDict",
     "RecordingFormatType",
     "RecordingOptionsDict",
     "RecordingType",
     "SayDict",
     "SayMessageDict",
+    "SendDtmfCommandDict",
     "StartRecordingCommandDict",
     "StopMessagesCommandDict",
     "StopRecordingCommandDict",

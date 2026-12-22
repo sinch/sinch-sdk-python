@@ -7,7 +7,9 @@ def test_activate_expects_all_fields():
         on_human=[Calls.bridge_call("my-bridge")],
         on_machine=[Calls.hangup()],
         on_beep=[Calls.pause(1000)],
+        on_no_beep=[Calls.hangup()],
         on_unknown=[Calls.hangup()],
+        on_failure=[Calls.hangup()],
     )
 
     assert command == {
@@ -18,7 +20,9 @@ def test_activate_expects_all_fields():
             ],
             "on_machine": [{"command": "hangup"}],
             "on_beep": [{"command": "pause", "duration_milliseconds": 1000}],
+            "on_no_beep": [{"command": "hangup"}],
             "on_unknown": [{"command": "hangup"}],
+            "on_failure": [{"command": "hangup"}],
         },
     }
 

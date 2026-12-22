@@ -9,12 +9,58 @@ from sinch.domains.voice.helpers.v2.svaml import (
     CommandsSequenceCreator,
     Recording,
 )
+from sinch.domains.voice.models.v2.svaml.types import RecordingDestinationDict
 from sinch.domains.voice.models.v2.sinch_events.voice_sinch_event_request import (
     VoiceSinchEventRequest,
 )
 from sinch.domains.voice.models.v2.sinch_events.voice_sinch_event_response import (
     VoiceSinchEventResponse,
 )
+
+
+def build_storage_destination(
+    url: str, credentials: str
+) -> RecordingDestinationDict:
+    """Build the recording destination, inferring the storage from the URL scheme."""
+    if url.startswith("s3://"):
+        access_key, secret_key, region = credentials.split(":")
+        return {
+            "aws": {
+                "url": url,
+                "region": region,
+                "credentials": {
+                    "type": "ACCESS_KEY_PAIR",
+                    "access_key_pair": {
+                        "access_key": access_key,
+                        "secret_key": secret_key,
+                    },
+                },
+            }
+        }
+    if url.startswith("gs://"):
+        access_key, secret_key = credentials.split(":")
+        return {
+            "gcp": {
+                "url": url,
+                "credentials": {
+                    "type": "ACCESS_KEY_PAIR",
+                    "access_key_pair": {
+                        "access_key": access_key,
+                        "secret_key": secret_key,
+                    },
+                },
+            }
+        }
+    return {
+        "azure": {
+            "url": url,
+            "credentials": {
+                "type": "ACCOUNT_KEY",
+                "account_key": {"secret_key": credentials},
+            },
+        }
+    }
+
 
 load_dotenv()
 
@@ -29,13 +75,9 @@ storage_credentials = (
 )
 port = int(os.environ.get("PORT") or "8081")
 
-# Infer the storage provider from the destination URL scheme
-if storage_destination_url.startswith("gs://"):
-    storage_destination = "GCP"
-elif storage_destination_url.startswith("s3://"):
-    storage_destination = "AWS"
-else:
-    storage_destination = "AZURE"
+storage_destination = build_storage_destination(
+    storage_destination_url, storage_credentials
+)
 
 sinch_client = SinchClient(
     project_id=project_id,
@@ -64,11 +106,12 @@ def webhook():
             .recording(
                 Recording.options(
                     storage_destination,
-                    storage_destination_url,
-                    storage_credentials,
                     format="MP3",
                     recording_type="COMBINED",
-                    transcription_options={"is_enabled": True, "locale": "en-US"},
+                    transcription_options={
+                        "is_enabled": True,
+                        "locale": "en-US",
+                    },
                 ),
                 name="main-recording",
             )
@@ -90,6 +133,6 @@ def webhook():
 
 if __name__ == "__main__":
     print(f"Recording webhook server listening on port {port}")
-    print(f"Storage: {storage_destination} -> {storage_destination_url}")
+    print(f"Storage: {storage_destination_url}")
     print(f"(Use ngrok: ngrok http {port})")
     app.run(host="0.0.0.0", port=port)

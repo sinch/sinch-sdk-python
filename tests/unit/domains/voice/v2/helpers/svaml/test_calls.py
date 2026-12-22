@@ -17,6 +17,29 @@ def test_bridge_call_expects_all_fields():
     }
 
 
+def test_bridge_call_expects_call_name():
+    """Test that bridge_call adds the call leg to bridge when a call name is given."""
+    assert Calls.bridge_call("my-bridge", call_name="leg") == {
+        "command": "bridgeCall",
+        "bridge_name": "my-bridge",
+        "call_name": "leg",
+    }
+
+
+def test_send_dtmf_expects_all_fields():
+    """Test that send_dtmf builds the command with all its fields."""
+    assert Calls.send_dtmf("1234#", call_name="leg") == {
+        "command": "sendDtmf",
+        "sequence": "1234#",
+        "call_name": "leg",
+    }
+
+
+def test_send_dtmf_expects_call_name_omitted_when_not_provided():
+    """Test that call_name is not included when it is not provided."""
+    assert Calls.send_dtmf("1w2") == {"command": "sendDtmf", "sequence": "1w2"}
+
+
 def test_dial_expects_all_fields():
     """Test that dial builds the command with all its fields."""
     command = Calls.dial(

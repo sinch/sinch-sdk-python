@@ -35,6 +35,9 @@ from sinch.domains.voice.models.v2.svaml.shared.recording_events import (
 from sinch.domains.voice.models.v2.svaml.shared.custom_event_command import (
     CustomEventCommand,
 )
+from sinch.domains.voice.models.v2.svaml.shared.send_dtmf_command import (
+    SendDtmfCommand,
+)
 from sinch.domains.voice.models.v2.svaml.shared.start_recording_command import (
     StartRecordingCommand,
 )
@@ -60,6 +63,7 @@ SvamlCommand = Annotated[
         BridgeCallCommand,
         MenuCommand,
         GotoMenuCommand,
+        SendDtmfCommand,
     ],
     ResolveUnion(discriminator="command"),
 ]

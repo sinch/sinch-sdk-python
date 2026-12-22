@@ -13,7 +13,8 @@ from sinch.domains.voice.models.v2.svaml.shared.svaml_input import SvamlInput
 
 class ValidateSvamlRequest(BaseModelConfiguration):
     svaml: SvamlInput = Field(
-        default=..., description="The SVAML payload to validate."
+        default=...,
+        description="The SVAML payload to validate. A payload with an empty `commands` array is rejected with `400`.",
     )
     validation_type: Optional[ValidationType] = Field(
         default=None,
