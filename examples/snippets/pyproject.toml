@@ -13,7 +13,7 @@ sinch = {path = "../..", develop = true}
 
 # Transitive dependencies (pulled in by sinch above)
 annotated-types = "0.7.0"
-certifi = "2026.10.23"
+certifi = "2026.11.20"
 charset-normalizer = "3.4.9"
 idna = "3.18"
 pydantic = "2.13.4"
