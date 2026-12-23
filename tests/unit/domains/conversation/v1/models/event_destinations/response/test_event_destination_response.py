@@ -17,7 +17,7 @@ def test_event_destination_response_expects_parsed_input():
         target="https://my-server.com/events",
         target_type="HTTP",
         secret="my-secret",
-        triggers=["CAPABILITY", "OPT_IN"],
+        triggers=["CAPABILITY", "OPT_IN", "MESSAGE_OBSERVED"],
         client_credentials={
             "endpoint": "https://my-auth-server.com/oauth2/token",
             "client_id": "my-client-id",
@@ -30,7 +30,7 @@ def test_event_destination_response_expects_parsed_input():
     assert model.target == "https://my-server.com/events"
     assert model.target_type == "HTTP"
     assert model.secret == "my-secret"
-    assert model.triggers == ["CAPABILITY", "OPT_IN"]
+    assert model.triggers == ["CAPABILITY", "OPT_IN", "MESSAGE_OBSERVED"]
     assert isinstance(model.client_credentials, ClientCredentials)
     assert model.client_credentials.client_id == "my-client-id"
 

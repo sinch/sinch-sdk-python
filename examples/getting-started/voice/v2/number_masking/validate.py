@@ -40,7 +40,7 @@ commands = (
     )
 )
 
-response = sinch_client.voice.v2.svaml.validate(
+response = sinch_client.voice.v2.svaml.validate_call(
     commands=commands,
     call_name="caller",
     on_hangup=Calls.hangup("callee"),

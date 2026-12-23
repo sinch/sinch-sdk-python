@@ -36,6 +36,7 @@ def mock_response():
                 },
                 {"id": "01F8Z5J4X2G9Y3J4X2G9Y3J4X5YJ", "state": "IN_PROGRESS"},
                 {"id": "01F8Z5J4X2G9Y3J4X2G9Y3J4X9QK", "state": "QUEUED"},
+                {"id": "01F8Z5J4X2G9Y3J4X2G9Y3J4XFAL", "state": "FAILED"},
             ]
         },
         headers={"Content-Type": "application/json"},
@@ -73,7 +74,7 @@ def test_handle_response_expects_correct_mapping(endpoint, mock_response):
     parsed_response = endpoint.handle_response(mock_response)
 
     assert isinstance(parsed_response, BatchDetailsResponse)
-    assert len(parsed_response.sessions) == 3
+    assert len(parsed_response.sessions) == 4
     assert parsed_response.sessions[0].id == "01F8Z5J4X2G9Y3J4X2G9Y3J4X2G9"
     assert parsed_response.sessions[0].state == "COMPLETED"
     assert parsed_response.sessions[0].parameters == {
@@ -82,6 +83,7 @@ def test_handle_response_expects_correct_mapping(endpoint, mock_response):
     assert parsed_response.sessions[1].state == "IN_PROGRESS"
     assert parsed_response.sessions[1].parameters is None
     assert parsed_response.sessions[2].state == "QUEUED"
+    assert parsed_response.sessions[3].state == "FAILED"
 
 
 def test_handle_response_expects_voice_exception_on_error(

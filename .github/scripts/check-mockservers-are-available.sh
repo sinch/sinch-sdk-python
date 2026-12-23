@@ -12,7 +12,7 @@ check_server() {
   exit 1
 }
 
-MOCKSERVER_BASE_URL="${MOCKSERVER_BASE_URL:-https://sinch-sdk-mockserver.sliplane.app}"
+MOCKSERVER_BASE_URL="${MOCKSERVER_BASE_URL:-https://mock.eu1tst.sdk-mockserver.staging.sinch.com}"
 
 # Check the root /health endpoint aggregates the health of all domain configs.
 check_server "$MOCKSERVER_BASE_URL/health"

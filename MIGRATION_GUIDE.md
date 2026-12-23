@@ -390,6 +390,7 @@ All `list()` methods return a **`Paginator`**: use `.content()` for the items on
 | `MESSAGE_INBOUND` | `MessageInboundEvent` |
 | `MESSAGE_INBOUND_SMART_CONVERSATION_REDACTION` | `MessageInboundSmartConversationRedactionEvent` |
 | `MESSAGE_SUBMIT` | `MessageSubmitEvent` |
+| `MESSAGE_OBSERVED` | `MessageObservedEvent` |
 | `MESSAGE_DELIVERY` | `MessageDeliveryReceiptEvent` |
 | `EVENT_INBOUND` | `EventInboundEvent` |
 | `EVENT_DELIVERY` | `EventDeliveryReceiptEvent` |
@@ -676,6 +677,7 @@ Voice V1 has been fully removed. Voice V2 is a different call model built around
 | `callouts.text_to_speech()`, `callouts.conference()`, `callouts.custom()` | `start(commands: List[SvamlCommandDict], service_id=None, idempotency_key=UNSET)` — outbound call creation, behavior defined by SVAML commands |
 | `calls.get(call_id)` | `get(call_id: str) -> Call` |
 | — | **New:** `list(service_id=None, from_=None, to=None, call_type=None, start_time=None, end_time=None, call_result=None, call_reason=None, page_size=None, page=None)`. Returns **`Paginator[Call]`** |
+| — | **New:** `logs.list(call_id: str) -> ListCallLogsResponse` — access it as `sinch_client.voice.v2.calls.logs.list(call_id)` to list the log entries of a call |
 | `calls.update(call_id, instructions, action)` | `interact_by_call_id(call_id: str, commands: List[SvamlCommandDict], idempotency_key=UNSET) -> None` |
 | `calls.manage_with_call_leg(call_id, call_leg, instructions, action)` | `interact_by_call_name(session_id: str, call_name: str, commands: List[SvamlCommandDict], idempotency_key=UNSET) -> None` |
 
@@ -716,7 +718,8 @@ Validate and describe a SVAML payload without creating a call — useful for che
 
 | Method in `voice.v2.svaml` | Description |
 |------------------------------|--------------|
-| `validate(commands: List[SvamlCommandDict], call_name=UNSET, on_hangup=UNSET, validation_type=UNSET) -> ValidateSvamlResponse` | Validate a SVAML payload's structure/content, optionally in `strict`/`normal` mode via `validation_type` |
+| `validate_call(commands: List[SvamlCommandDict], call_name=UNSET, on_hangup=UNSET, validation_type=UNSET) -> ValidateSvamlResponse` | Validate the SVAML payload of a single call, optionally in `strict`/`normal` mode via `validation_type`. `validate()` is deprecated in favour of this method |
+| `validate_batch(commands: List[SvamlCommandDict], parameters: List[Dict[str, str]], batch_options=UNSET, validation_type=UNSET) -> ValidateSvamlResponse` | Validate the SVAML payload of a batch of calls: each parameter set is applied to the commands and the result is validated, as when creating a batch |
 | `describe(commands: List[SvamlCommandDict], call_name=UNSET, on_hangup=UNSET) -> DescribeSvamlResponse` | Get a human-readable description of the commands, events, and messages defined in a SVAML payload |
 
 #### Sinch Events (inbound webhook handling)

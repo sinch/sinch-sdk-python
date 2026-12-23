@@ -16,6 +16,44 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 ---
 
+## v2.6.0 – 2026-12-23
+
+### SDK
+
+- **[feature]** Python 3.15 support.
+
+### Conversation
+
+- **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata`.
+- **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
+- **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
+- **[feature]** Events: `send` and `conversations.inject_event` accept `thread_control_event`.
+
+### Voice
+
+- **[feature]** Voice V2 Batches: `BatchSummaryResponse` adds `failed`, the count of sessions never queued.
+- **[feature]** Voice V2 Batches: `SessionState` adds `FAILED`, for sessions whose parameters produced invalid commands.
+- **[feature]** Voice V2 `Call` adds optional `call_headers`.
+- **[feature]** Voice V2 SVAML: new `sendDtmf` command (`SendDtmfCommand`, `SendDtmfCommandDict`).
+- **[feature]** Voice V2 SVAML: `BridgeCallCommand` adds optional `call_name` to pick the call leg.
+- **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_failure`, run when the AMD detection fails.
+- **[feature]** Voice V2 SVAML: `TranscriptionOptions` adds `destination` (`RecordingDestination`).
+- **[feature]** Voice V2 SVAML: `RecordingOptions.destination` accepts a `RecordingDestination` (`aws`, `gcp`, `azure` or `https`), and `RecordingDestination` resolves to `RecordingDestinationAws`, `RecordingDestinationGcp`, `RecordingDestinationAzure` or `RecordingDestinationHttps`.
+- **[deprecation notice]** Voice V2 `Recording.options(destination, url, credentials)` with `destination` as a string (`AWS`, `GCP`, `AZURE`) is deprecated in favour of `Recording.options(destination)` with a `RecordingDestinationDict`. Both forms are accepted, but the deprecated one is sent as is and the Voice API rejects it, so migrate your calls.
+- **[deprecation notice]** Voice V2 SVAML: `RecordingOptions.destination` as a string (`AWS`, `GCP`, `AZURE`), `destination_url` and `credentials` are deprecated in favour of a `destination` object. Removed in 3.0.
+- **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.failed` event.
+- **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_no_beep`, run when a machine is detected but no beep is.
+- **[feature]** Voice V2 Sinch Events: `EventType` adds the `call.amd.no_beep` event.
+- **[feature]** Voice V2 SVAML helpers: new `Calls.send_dtmf()` and `CommandsSequenceCreator.send_dtmf()`; `Calls.bridge_call()` takes the optional `call_name`; `Amd.activate()` takes `on_no_beep` and `on_failure`.
+- **[feature]** Voice V2 SVAML: new `Svaml.validate_call()` (`POST /svaml/validate/calls`) to validate the SVAML of a single call.
+- **[feature]** Voice V2 SVAML: new `Svaml.validate_batch()` (`POST /svaml/validate/batches`) to validate the SVAML of a batch of calls (`SvamlBatchInput`, `ValidateSvamlBatchRequest`).
+- **[deprecation notice]** Voice V2: `Svaml.validate()` is deprecated in favour of `Svaml.validate_call()`, removed in 3.0.
+- **[feature]** Voice V2 Calls: new `Calls.logs.list()` (`GET /calls/{callId}/logs`) to list the log entries of a call.
+- **[feature]** Voice V2 `CallResult` adds `NOT_ANSWERED` and `CANCELLED`, now returned by the API.
+- **[deprecation notice]** Voice V2 `CallResult`: `NO_ANSWER`, `CANCEL` deprecated, removed in 3.0.
+
+---
+
 ## v2.5.0 – 2026-11-19
 
 ### SDK

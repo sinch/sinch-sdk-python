@@ -13,6 +13,9 @@ from sinch.domains.conversation.models.v1.sinch_events.message.message_inbound_e
 from sinch.domains.conversation.models.v1.sinch_events.message.message_submit_event import (
     MessageSubmitEvent,
 )
+from sinch.domains.conversation.models.v1.sinch_events.message.message_observed_event import (
+    MessageObservedEvent,
+)
 
 from sinch.domains.conversation.models.v1.sinch_events.smart_conversations.message_inbound_smart_conversation_redaction_event import (
     MessageInboundSmartConversationRedactionEvent,
@@ -78,6 +81,7 @@ ConversationSinchEventPayload = Annotated[
         MessageDeliveryReceiptEvent,
         MessageInboundEvent,
         MessageSubmitEvent,
+        MessageObservedEvent,
         MessageInboundSmartConversationRedactionEvent,
         EventInboundEvent,
         EventDeliveryReceiptEvent,

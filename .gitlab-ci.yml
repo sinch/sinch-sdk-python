@@ -3,16 +3,15 @@
 # (.github/workflows), in the public repository sinch/sinch-sdk-python.
 #
 # CI/CD variables (set on the sdks group unless noted):
-#   MOCKSERVER_REPO_TOKEN        Read-only GitHub token for sinch/sinch-sdk-mockserver   (masked, hidden; not protected, because build runs on every branch)
 #   GITHUB_SYNC_APP_CLIENT_ID    Client ID of the sinch-internal-repo-sync-bot GitHub App (protected)
 #   GITHUB_SYNC_APP_PRIVATE_KEY  Private key of that App                                 (File, protected)
 #   GITLAB_SYNC_TOKEN            Project variable. Project access token, Maintainer, write_repository (masked, hidden, protected)
 #
-# The e2e tests also call the hosted mock server (MOCKSERVER_BASE_URL,
-# https://sinch-sdk-mockserver.sliplane.app by default).
+# The e2e tests call the mock on the E&M staging cluster (MOCKSERVER_BASE_URL, set
+# on the build job), which serves the same mock main as the cloned features.
 #
 # Pipelines:
-#   push to any branch          build (Python 3.9 to 3.14)
+#   push to any branch          build (Python 3.9 to 3.15)
 #   push to a protected branch  also sync-to-public if the commit is an MR merge.
 #                               Protected: main, v*, feature-voice-v2, feature/transport-api
 #   SYNC_FROM_PUBLIC == "true"  sync-from-public only. Set by the nightly schedule and
@@ -45,7 +44,7 @@ build:
   timeout: 20m
   parallel:
     matrix:
-      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14"]
+      - PYTHON_VERSION: ["3.9", "3.10", "3.11", "3.12", "3.13", "3.14", "3.15"]
   cache:
     key: pip-$PYTHON_VERSION
     paths: [.cache/pip/]
@@ -53,6 +52,8 @@ build:
     - if: $SYNC_FROM_PUBLIC == "true"
       when: never
     - if: $CI_PIPELINE_SOURCE == "push" || $CI_PIPELINE_SOURCE == "web"
+  variables:
+    MOCKSERVER_BASE_URL: https://mock.eu1tst.sdk-mockserver.staging.sinch.com
   script:
     - python -m pip install --upgrade pip
     - pip install -e .
@@ -60,7 +61,7 @@ build:
 
     # Check requirements-dev.txt is up to date (once, on the newest Python).
     - |
-      if [ "$PYTHON_VERSION" = "3.14" ]; then
+      if [ "$PYTHON_VERSION" = "3.15" ]; then
         ./scripts/compile_requirements.sh
         git diff --exit-code requirements-dev.txt || {
           echo "requirements-dev.txt is out of date. Regenerate it with:"
@@ -91,8 +92,10 @@ build:
     - coverage run --source=. -m pytest
     - python -m coverage report --skip-empty
 
-    - ': "${MOCKSERVER_REPO_TOKEN:?Set MOCKSERVER_REPO_TOKEN in Settings > CI/CD > Variables}"'
-    - git clone --depth 1 "https://x-access-token:${MOCKSERVER_REPO_TOKEN}@github.com/sinch/sinch-sdk-mockserver.git" sinch-sdk-mockserver
+    # The mock lives next to this project on GitLab. CI_JOB_TOKEN can read it because
+    # this project is on the mock's job token allowlist (mock project > Settings >
+    # CI/CD > Job token permissions).
+    - git clone --depth 1 "https://gitlab-ci-token:${CI_JOB_TOKEN}@${CI_SERVER_HOST}/sinch/sinch-projects/enterprise-and-messaging/documentation/developer-experience/sdks/sinch-sdk-mockserver.git" sinch-sdk-mockserver
     - |
       cp sinch-sdk-mockserver/features/numbers/available-regions.feature ./tests/e2e/numbers/features/
       cp sinch-sdk-mockserver/features/numbers/callback-configuration.feature ./tests/e2e/numbers/features/

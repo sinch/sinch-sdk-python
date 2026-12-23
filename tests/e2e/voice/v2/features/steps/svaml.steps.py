@@ -34,13 +34,40 @@ def step_service_is_available(context):
     context.svaml = context.sinch.voice.v2.svaml
 
 
-@when('I send a request to validate a SVAML payload')
-def step_validate_svaml(context):
-    context.response = context.svaml.validate(commands=SVAML_COMMANDS)
+@when('I send a request to validate a SVAML payload of a call')
+def step_validate_call_svaml(context):
+    context.response = context.svaml.validate_call(commands=SVAML_COMMANDS)
 
 
-@then('the response confirms the SVAML payload is valid')
-def step_validate_svaml_result(context):
+@then('the response confirms the SVAML payload of the call is valid')
+def step_validate_call_svaml_result(context):
+    data: ValidateSvamlResponse = context.response
+    assert data.is_valid is True
+
+
+@when('I send a request to validate a SVAML payload of a batch')
+def step_validate_batch_svaml(context):
+    context.response = context.svaml.validate_batch(
+        commands=CommandsSequenceCreator().dial(
+            "@toNumber",
+            from_="+12015555555",
+            name="batch-reminder",
+            timeout_duration_seconds=30,
+            max_duration_seconds=120,
+            on_answer=CommandsSequenceCreator().text(
+                "Hello, this is an automated reminder from Sinch. Goodbye.",
+                "Emma",
+                on_finish=CommandsSequenceCreator().hangup(),
+            ),
+            on_hangup=CommandsSequenceCreator().hangup(),
+        ),
+        parameters=[{"toNumber": "+12017777777"}, {"toNumber": "+12018888888"}],
+        batch_options={"max_cps": 5, "ttl_seconds": 600},
+    )
+
+
+@then('the response confirms the SVAML payload of the batch is valid')
+def step_validate_batch_svaml_result(context):
     data: ValidateSvamlResponse = context.response
     assert data.is_valid is True
 

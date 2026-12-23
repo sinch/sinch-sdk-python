@@ -86,6 +86,7 @@ class CommandsSequenceCreator(CommandsHolder, Sequence[SvamlCommandDict]):
     dial = _chain(Calls.dial)
     hangup = _chain(Calls.hangup)
     pause = _chain(Calls.pause)
+    send_dtmf = _chain(Calls.send_dtmf)
     amd = _chain(Amd.activate)
     custom_events = _chain(CustomEvents.trigger)
     messages = Chain(

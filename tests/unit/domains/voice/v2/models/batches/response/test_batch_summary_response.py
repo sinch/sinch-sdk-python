@@ -15,6 +15,7 @@ def test_batch_summary_response_expects_parsed_input():
         in_progress=1,
         completed=1,
         expired=0,
+        failed=1,
         ttl_seconds=3600,
         requested_cps=10,
     )
@@ -26,6 +27,7 @@ def test_batch_summary_response_expects_parsed_input():
     assert model.in_progress == 1
     assert model.completed == 1
     assert model.expired == 0
+    assert model.failed == 1
     assert model.ttl_seconds == 3600
     assert model.requested_cps == 10
 
@@ -38,6 +40,7 @@ def test_batch_summary_response_expects_parsed_input():
     assert alias_dump["inProgress"] == 1
     assert alias_dump["completed"] == 1
     assert alias_dump["expired"] == 0
+    assert alias_dump["failed"] == 1
     assert alias_dump["ttlSeconds"] == 3600
     assert alias_dump["requestedCps"] == 10
 
@@ -51,6 +54,7 @@ def test_batch_summary_response_expects_all_optionals_default_to_none():
         in_progress=1,
         completed=1,
         expired=0,
+        failed=1,
         requested_cps=10,
     )
 

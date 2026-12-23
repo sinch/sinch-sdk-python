@@ -12,6 +12,9 @@ from sinch.domains.voice.models.v2.shared.pagination_meta import (
     PaginationMeta,
 )
 from sinch.domains.voice.models.v2.shared.phone import Phone, PhoneDetails
+from sinch.domains.voice.models.v2.shared.received_call_header import (
+    ReceivedCallHeader,
+)
 from sinch.domains.voice.models.v2.shared.sip import Sip, SipDetails
 from sinch.domains.voice.models.v2.shared.sip_from import (
     SipFrom,
@@ -37,6 +40,7 @@ __all__ = [
     "PaginationMeta",
     "Phone",
     "PhoneDetails",
+    "ReceivedCallHeader",
     "Sip",
     "SipDetails",
     "SipFrom",
