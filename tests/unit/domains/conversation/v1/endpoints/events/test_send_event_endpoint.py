@@ -112,6 +112,33 @@ def test_request_body_expects_identified_by_recipient():
     assert body["event"] == {"generic_event": {"payload": {"key": "value"}}}
 
 
+def test_request_body_expects_thread_control_event():
+    """Test that a thread control event is serialized under thread_control_event."""
+    endpoint = SendEventEndpoint(
+        "test_project_id",
+        SendEventRequest(
+            app_id="01W4FFL35P4NC4K35CONVAPP001",
+            recipient={"contact_id": "01W4FFL35P4NC4K35CONTACT001"},
+            event={
+                "thread_control_event": {
+                    "action": "THREAD_CONTROL_ACTION_PASS",
+                    "target_role": "THREAD_CONTROL_ROLE_ESCALATION",
+                    "metadata": "handover",
+                }
+            },
+        ),
+    )
+    body = json.loads(endpoint.request_body())
+
+    assert body["event"] == {
+        "thread_control_event": {
+            "action": "THREAD_CONTROL_ACTION_PASS",
+            "target_role": "THREAD_CONTROL_ROLE_ESCALATION",
+            "metadata": "handover",
+        }
+    }
+
+
 def test_request_body_accepts_none_fields_and_exclude_unset_fields():
     """Test that an explicit None is sent as null and unset fields are omitted."""
     endpoint = SendEventEndpoint(

@@ -12,6 +12,7 @@ from sinch.domains.conversation.models.v1.events.shared.app_event import (
     ComposingEndAppEvent,
     GenericAppEvent,
     ReadMessageAppEvent,
+    ThreadControlAppEvent,
 )
 
 adapter = TypeAdapter(AppEvent)
@@ -33,6 +34,15 @@ AGENT = {
         ({"agent_joined_event": {"agent": AGENT}}, AgentJoinedAppEvent),
         ({"agent_left_event": {"agent": AGENT}}, AgentLeftAppEvent),
         ({"generic_event": {"payload": {"a": 1}}}, GenericAppEvent),
+        (
+            {
+                "thread_control_event": {
+                    "action": "THREAD_CONTROL_ACTION_PASS",
+                    "target_role": "THREAD_CONTROL_ROLE_ESCALATION",
+                }
+            },
+            ThreadControlAppEvent,
+        ),
     ],
     ids=[
         "composing",
@@ -42,6 +52,7 @@ AGENT = {
         "agent_joined",
         "agent_left",
         "generic",
+        "thread_control",
     ],
 )
 def test_app_event_expects_each_variant_resolved(payload, expected_model):
