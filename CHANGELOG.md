@@ -28,11 +28,13 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 - **[feature]** Conversation Sinch Events: `ConversationSinchEventBase` adds optional `channel_metadata`.
 - **[feature]** Event Destinations: `EventDestinationTriggerType` adds the `MESSAGE_OBSERVED` trigger.
 - **[feature]** Conversation Sinch Events: `parse_event` returns `MessageObservedEvent` for `MESSAGE_OBSERVED`.
+- **[feature]** Events: `send` and `conversations.inject_event` accept `thread_control_event`.
 
 ### Voice
 
 - **[feature]** Voice V2 Batches: `BatchSummaryResponse` adds `failed`, the count of sessions never queued.
 - **[feature]** Voice V2 Batches: `SessionState` adds `FAILED`, for sessions whose parameters produced invalid commands.
+- **[feature]** Voice V2 `Call` adds optional `call_headers`.
 - **[feature]** Voice V2 SVAML: new `sendDtmf` command (`SendDtmfCommand`, `SendDtmfCommandDict`).
 - **[feature]** Voice V2 SVAML: `BridgeCallCommand` adds optional `call_name` to pick the call leg.
 - **[feature]** Voice V2 SVAML: `AmdEvents` adds `on_failure`, run when the AMD detection fails.

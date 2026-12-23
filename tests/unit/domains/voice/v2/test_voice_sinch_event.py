@@ -73,6 +73,30 @@ def test_parse_event_dict_expects_sinch_event_request(voice_sinch_event, call_pa
     assert event.call == Call(**call_payload)
 
 
+def test_parse_event_incoming_sip_expects_call_headers(voice_sinch_event, call_payload):
+    """Test that parse_event exposes the custom SIP headers of an inbound SIP call."""
+    call_payload.update(
+        {
+            "originationType": "SIP",
+            "callType": "SIP",
+            "from": {"type": "SIP", "sip": {"endpoint": "sip:+14155552671@sip.example.com"}},
+            "to": {"type": "SIP", "sip": {"endpoint": "sip:123456@sip.example.com"}},
+            "callHeaders": [
+                {"key": "X-Correlation-Id", "value": "12345"},
+                {"key": "X-Customer-Tier", "value": "gold"},
+            ],
+        }
+    )
+    event = voice_sinch_event.parse_event(
+        {"event": "call.incoming", "call": call_payload}
+    )
+    assert len(event.call.call_headers) == 2
+    assert event.call.call_headers[0].key == "X-Correlation-Id"
+    assert event.call.call_headers[0].value == "12345"
+    assert event.call.call_headers[1].key == "X-Customer-Tier"
+    assert event.call.call_headers[1].value == "gold"
+
+
 def test_parse_event_json_string_expects_sinch_event_request(voice_sinch_event, call_payload):
     """Test that parse_event accepts a JSON string."""
     payload_str = json.dumps({"event": "call.answered", "call": call_payload})

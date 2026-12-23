@@ -3,6 +3,7 @@ from datetime import datetime, timezone
 import pytest
 
 from sinch.domains.voice.models.v2.shared.call import Call
+from sinch.domains.voice.models.v2.shared.received_call_header import ReceivedCallHeader
 from sinch.domains.voice.models.v2.shared.money import Money
 from sinch.domains.voice.models.v2.shared.phone import Phone
 
@@ -30,6 +31,10 @@ def test_call_expects_parsed_input():
         call_reason="CALLEE_HANGUP",
         origination_type="SERVER",
         call_rate={"currency_code": "USD", "amount": "0.0123"},
+        call_headers=[
+            {"key": "X-Correlation-Id", "value": "12345"},
+            {"key": "X-Customer-Tier", "value": ""},
+        ],
         call_resource_url="https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01ARZ3NDEKTSV4RRFFQ69G5FAA",
     )
 
@@ -56,6 +61,11 @@ def test_call_expects_parsed_input():
     assert model.origination_type == "SERVER"
     assert isinstance(model.call_rate, Money)
     assert model.call_rate.amount == "0.0123"
+    assert len(model.call_headers) == 2
+    assert isinstance(model.call_headers[0], ReceivedCallHeader)
+    assert model.call_headers[0].key == "X-Correlation-Id"
+    assert model.call_headers[0].value == "12345"
+    assert model.call_headers[1].value == ""
     assert model.call_resource_url == (
         "https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01ARZ3NDEKTSV4RRFFQ69G5FAA"
     )
@@ -80,6 +90,10 @@ def test_call_expects_parsed_input():
     assert alias_dump["callReason"] == "CALLEE_HANGUP"
     assert alias_dump["originationType"] == "SERVER"
     assert alias_dump["callRate"]["amount"] == "0.0123"
+    assert alias_dump["callHeaders"] == [
+        {"key": "X-Correlation-Id", "value": "12345"},
+        {"key": "X-Customer-Tier", "value": ""},
+    ]
     assert alias_dump["callResourceUrl"] == (
         "https://voice.api.sinch.com/v2/projects/5c5bf2b1-35ae-4825-ab89-457e07bb60e6/calls/01ARZ3NDEKTSV4RRFFQ69G5FAA"
     )
@@ -111,3 +125,4 @@ def test_call_expects_all_optionals_default_to_none():
     assert model.end_time is None
     assert model.call_duration_seconds is None
     assert model.call_reason is None
+    assert model.call_headers is None
