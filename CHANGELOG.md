@@ -32,6 +32,8 @@ All notable changes to the **Sinch Python SDK** are documented in this file.
 
 ### Voice
 
+- **[feature]** Voice V2 Batches: `BatchSummaryResponse` adds `failed`, the count of sessions never queued.
+- **[feature]** Voice V2 Batches: `SessionState` adds `FAILED`, for sessions whose parameters produced invalid commands.
 - **[feature]** Voice V2 `Call` adds optional `call_headers`.
 - **[feature]** Voice V2 SVAML: new `sendDtmf` command (`SendDtmfCommand`, `SendDtmfCommandDict`).
 - **[feature]** Voice V2 SVAML: `BridgeCallCommand` adds optional `call_name` to pick the call leg.

@@ -52,6 +52,8 @@ class Batches(BaseVoice):
 
         The request contains a single set of SVAML commands describing the call flow, together with one `parameters` entry per call session to queue. Placeholders in the commands (prefixed with `@`) are substituted with the values of the matching `parameters` entry, so each session can be personalized without changing the command structure.
 
+        Each parameter set is applied to the commands and the resulting commands are validated. If no parameter set produces valid commands, the request is rejected with `400`. Otherwise the batch is accepted and only the sessions with valid commands are queued. Each parameter set that produced invalid commands (for example a placeholder that resolves to an invalid phone number) is recorded as a session in the `FAILED` state, with its parameters and no calls. `FAILED` sessions are counted in the summary's `failed` count and listed in the batch details. To find invalid parameter sets before creating a batch, use :meth:`sinch.domains.voice.api.v2.svaml_apis.Svaml.validate_batch`.
+
         Queued sessions are initiated asynchronously, paced according to `batch_options`.
 
         :param commands: (required) SVAML commands describing the call flow.
@@ -85,7 +87,7 @@ class Batches(BaseVoice):
 
     def get(self, batch_id: str, **kwargs) -> BatchSummaryResponse:
         """
-        Retrieve a summary of a batch, including statistics on completed, failed, in-progress, and queued calls. This provides an overview of the batch execution state and individual call session states.
+        Retrieve a summary of a batch: how many of its call sessions are queued, in progress, completed, expired and failed. For the state of each session, use :meth:`get_details`.
 
         :param batch_id: (required) The ID of the batch.
         :type batch_id: str
@@ -103,7 +105,7 @@ class Batches(BaseVoice):
         """
         Retrieve per-session details for a batch, including the current state of each call session in the batch.
 
-        Use this endpoint when individual session-level visibility is needed (for example, to inspect which sessions are `QUEUED`, `IN_PROGRESS` or `COMPLETED`). `EXPIRED` sessions are never returned because they were never initiated.
+        Use this endpoint when individual session-level visibility is needed (for example, to inspect which sessions are `QUEUED`, `IN_PROGRESS`, `COMPLETED`, `EXPIRED` or `FAILED`). Every session in the batch is returned, including `EXPIRED` sessions, which were never initiated because the batch TTL elapsed or the batch was stopped, and `FAILED` sessions, whose parameter set produced invalid commands.
 
         :param batch_id: (required) The ID of the batch.
         :type batch_id: str

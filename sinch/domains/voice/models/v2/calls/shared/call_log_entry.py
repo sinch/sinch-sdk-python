@@ -7,6 +7,9 @@ from sinch.domains.voice.models.v2.calls.shared.call_log_entry_amd_beep import (
 from sinch.domains.voice.models.v2.calls.shared.call_log_entry_amd_command_executed import (
     CallLogEntryAmdCommandExecuted,
 )
+from sinch.domains.voice.models.v2.calls.shared.call_log_entry_amd_failed import (
+    CallLogEntryAmdFailed,
+)
 from sinch.domains.voice.models.v2.calls.shared.call_log_entry_amd_no_beep import (
     CallLogEntryAmdNoBeep,
 )
@@ -127,11 +130,17 @@ from sinch.domains.voice.models.v2.calls.shared.call_log_entry_recording_failed 
 from sinch.domains.voice.models.v2.calls.shared.call_log_entry_recording_finished import (
     CallLogEntryRecordingFinished,
 )
+from sinch.domains.voice.models.v2.calls.shared.call_log_entry_recording_not_found import (
+    CallLogEntryRecordingNotFound,
+)
 from sinch.domains.voice.models.v2.calls.shared.call_log_entry_recording_processing_retry import (
     CallLogEntryRecordingProcessingRetry,
 )
 from sinch.domains.voice.models.v2.calls.shared.call_log_entry_recording_started import (
     CallLogEntryRecordingStarted,
+)
+from sinch.domains.voice.models.v2.calls.shared.call_log_entry_recording_stopped import (
+    CallLogEntryRecordingStopped,
 )
 from sinch.domains.voice.models.v2.calls.shared.call_log_entry_stream_call_connected import (
     CallLogEntryStreamCallConnected,
@@ -187,6 +196,8 @@ CallLogEntry = Annotated[
         CallLogEntryRecordingStarted,
         CallLogEntryRecordingFinished,
         CallLogEntryRecordingFailed,
+        CallLogEntryRecordingStopped,
+        CallLogEntryRecordingNotFound,
         CallLogEntryRecordingDelivered,
         CallLogEntryRecordingDeliveryFailed,
         CallLogEntryRecordingProcessingRetry,
@@ -221,6 +232,7 @@ CallLogEntry = Annotated[
         CallLogEntryDuplicateCallName,
         CallLogEntryMessageAlreadyStopped,
         CallLogEntryAmdNoBeep,
+        CallLogEntryAmdFailed,
         CallLogEntryVoiceRelayCallConnected,
         CallLogEntryVoiceRelayCallDisconnected,
         CallLogEntryVoiceRelayCallFailed,

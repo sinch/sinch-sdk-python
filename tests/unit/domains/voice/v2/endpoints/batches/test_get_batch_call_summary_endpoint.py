@@ -34,6 +34,7 @@ def mock_response():
             "inProgress": 1,
             "completed": 1,
             "expired": 0,
+            "failed": 1,
             "requestedCps": 10,
             "ttlSeconds": 3600,
         },
@@ -78,6 +79,7 @@ def test_handle_response_expects_correct_mapping(endpoint, mock_response):
     assert parsed_response.in_progress == 1
     assert parsed_response.completed == 1
     assert parsed_response.expired == 0
+    assert parsed_response.failed == 1
     assert parsed_response.requested_cps == 10
     assert parsed_response.ttl_seconds == 3600
 

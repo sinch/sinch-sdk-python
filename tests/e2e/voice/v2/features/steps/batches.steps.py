@@ -69,6 +69,7 @@ def step_validate_batch_call_summary(context):
     assert data.in_progress == 0
     assert data.completed == 2
     assert data.expired == 0
+    assert data.failed == 0
     assert data.ttl_seconds == 1800
     assert data.requested_cps == 5
 
